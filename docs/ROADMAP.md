@@ -70,18 +70,45 @@ Exit criteria:
 **Goal:** implement the approved foundation as theme tokens without building
 product components or the application shell.
 
-Candidate work:
+**Status:** Implemented.
+
+Delivered:
 
 - CSS variables and Tailwind theme mapping;
 - initial light and dark semantic palettes with recorded contrast results;
 - typography, spacing, sizing, radius, border, shadow, and motion tokens;
-- approved font loading and multilingual fallback validation.
+- Geist-first typography tokens with dependency-free system fallbacks;
+- system-preference dark mode, visible focus treatment, chart tokens, and
+  reduced-motion behavior;
+- a minimal homepage token preview retaining the original content.
 
 Exclusions:
 
 - shadcn/ui or another component library;
 - dashboard shell, navigation, forms, charts, API integration, authentication,
   or astrology calculations.
+
+Exit criteria:
+
+- format, lint, typecheck, and production build pass;
+- light and dark tokens are explicit and consistently mapped through Tailwind;
+- no prohibited dependency or feature implementation is introduced.
+
+## P1.5 — UI primitive foundation
+
+**Goal:** establish the first accessible primitive component contracts and
+implement only the approved primitive scope.
+
+Candidate work:
+
+- confirm primitive inventory and state contracts;
+- decide whether primitives are built locally or whether a library such as
+  shadcn/ui should be proposed through a separate dependency decision;
+- implement and verify accessibility, keyboard behavior, theme-token usage, and
+  documentation for the selected primitives.
+
+P1.5 does not automatically authorize shadcn/ui, a dashboard shell, navigation,
+forms, domain components, API integration, authentication, or astrology logic.
 
 ## 0.2 — Discovery and contract validation
 

@@ -28,6 +28,9 @@ software exists. Until then, entries use milestone labels and dates.
   typography, spacing, sizing, radius, elevation, responsive layouts,
   accessibility, component conventions, data visualization, and
   astrology-specific presentation.
+- Semantic light and dark theme tokens for color, typography, spacing, sizing,
+  radius, borders, elevation, motion, focus, technical status, and chart data.
+- Tailwind 4 CSS-first mappings for the approved semantic token system.
 
 ### Changed
 
@@ -36,6 +39,10 @@ software exists. Until then, entries use milestone labels and dates.
 - Established P1.4 Design Token and Theme Implementation as the next
   design-system task, with component and feature implementation explicitly
   excluded.
+- Implemented P1.4 using system-preference dark mode, dependency-free
+  Geist-first font stacks, and a minimal homepage token preview.
+- Established P1.5 UI Primitive Foundation as the next incomplete task without
+  pre-authorizing a component library.
 
 ### Constraints
 

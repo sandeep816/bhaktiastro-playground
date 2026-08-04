@@ -2,12 +2,12 @@
 
 ## Document status
 
-- **Milestone:** P1.3 — Design System Foundation
-- **Status:** Approved direction; implementation has not started
+- **Foundation milestone:** P1.3 — Design System Foundation
+- **Implementation milestone:** P1.4 — Implemented
 - **Scope:** Product-wide visual, interaction, accessibility, and naming rules
 - **Applies to:** Dashboard, Panchang, Kundali, Matchmaking, Prediction,
   Reports, validation tools, Settings, and future SaaS screens
-- **Next task:** P1.4 — Design Token and Theme Implementation
+- **Next task:** P1.5 — UI Primitive Foundation
 
 This document is the normative design-system foundation for BhaktiAstro
 Playground. It expands the experience rules in
@@ -15,9 +15,10 @@ Playground. It expands the experience rules in
 [Component Architecture](COMPONENTS.md). It defines intent and contracts, not
 application code.
 
-The current application has Tailwind CSS available but no implemented theme,
-CSS variables, design tokens, dark mode, component library, icon library, or
-font loader. Nothing in this document should be read as already implemented.
+The current application implements the approved foundation as CSS custom
+properties with Tailwind 4 mappings and system-preference light/dark values. It
+does not include a component library, icon library, theme switcher, or font
+loader.
 
 ## 1. Design principles
 
@@ -170,6 +171,82 @@ values. Semantic roles below are approved now.
 - Gradients are reserved for rare data encodings that require continuity. They
   are not default surface decoration.
 
+### P1.4 approved initial palette
+
+The following exact values are the approved initial implementation palette.
+They are defined once in `styles/globals.css`; Tailwind theme variables map to
+these semantic values.
+
+| Semantic token             | Light     | Dark      |
+| -------------------------- | --------- | --------- |
+| `--background`             | `#f8f7f4` | `#11131a` |
+| `--foreground`             | `#1d2433` | `#f3f4f6` |
+| `--surface`                | `#ffffff` | `#191c25` |
+| `--surface-elevated`       | `#ffffff` | `#222632` |
+| `--surface-muted`          | `#f0f1f3` | `#272b36` |
+| `--primary`                | `#3730a3` | `#a5b4fc` |
+| `--primary-foreground`     | `#ffffff` | `#171340` |
+| `--secondary`              | `#e8eaf1` | `#303746` |
+| `--secondary-foreground`   | `#252c3a` | `#f3f4f6` |
+| `--accent`                 | `#a16207` | `#f0c36a` |
+| `--accent-foreground`      | `#ffffff` | `#3b2500` |
+| `--border`                 | `#c5c9d1` | `#4b5261` |
+| `--input`                  | `#7c8493` | `#697386` |
+| `--focus-ring`             | `#4338ca` | `#c7d2fe` |
+| `--text-muted`             | `#4b5563` | `#c2c7d0` |
+| `--text-subtle`            | `#64748b` | `#9aa3b2` |
+| `--success`                | `#166534` | `#4ade80` |
+| `--success-foreground`     | `#ffffff` | `#062b14` |
+| `--success-surface`        | `#dcfce7` | `#12331f` |
+| `--warning`                | `#92400e` | `#fbbf24` |
+| `--warning-foreground`     | `#ffffff` | `#3b2500` |
+| `--warning-surface`        | `#fef3c7` | `#3b2b0d` |
+| `--error`                  | `#b91c1c` | `#f87171` |
+| `--error-foreground`       | `#ffffff` | `#3b0a0a` |
+| `--error-surface`          | `#fee2e2` | `#3d1717` |
+| `--information`            | `#1d4ed8` | `#60a5fa` |
+| `--information-foreground` | `#ffffff` | `#071e3d` |
+| `--information-surface`    | `#dbeafe` | `#122b46` |
+| `--chart-grid`             | `#c5c9d1` | `#3e4554` |
+| `--chart-axis`             | `#64748b` | `#9aa3b2` |
+
+The neutral categorical series are:
+
+| Series             | Light     | Dark      |
+| ------------------ | --------- | --------- |
+| `--chart-series-1` | `#4f46e5` | `#818cf8` |
+| `--chart-series-2` | `#c2410c` | `#fb923c` |
+| `--chart-series-3` | `#0f766e` | `#2dd4bf` |
+| `--chart-series-4` | `#7e22ce` | `#c084fc` |
+| `--chart-series-5` | `#0369a1` | `#38bdf8` |
+| `--chart-series-6` | `#be123c` | `#fb7185` |
+| `--chart-series-7` | `#4d7c0f` | `#a3e635` |
+| `--chart-series-8` | `#a16207` | `#facc15` |
+
+Chart colors identify neutral series only. Labels, legends, shapes, and
+structured alternatives remain mandatory.
+
+### P1.4 contrast record
+
+Contrast checks use the WCAG relative-luminance formula. Representative pairs:
+
+| Pair                              |   Light |    Dark |
+| --------------------------------- | ------: | ------: |
+| Foreground / background           | 14.49:1 | 16.86:1 |
+| Muted text / surface              |  7.56:1 | 10.03:1 |
+| Subtle text / surface             |  4.76:1 |  6.69:1 |
+| Primary foreground / primary      |  9.93:1 |  8.75:1 |
+| Accent foreground / accent        |  4.92:1 |  8.77:1 |
+| Focus ring / surface              |  7.90:1 | 11.41:1 |
+| Input boundary / surface          |  3.76:1 |  3.56:1 |
+| Success / success surface         |  6.49:1 |  7.93:1 |
+| Warning / warning surface         |  6.37:1 |  8.18:1 |
+| Error / error surface             |  5.30:1 |  5.69:1 |
+| Information / information surface |  5.49:1 |  5.66:1 |
+
+Default structural borders are intentionally subtler than input boundaries.
+They must not be the only cue for interactive controls or meaningful state.
+
 ## 4. Typography
 
 ### Font direction
@@ -183,8 +260,10 @@ direction is:
 - **Monospace fallback:** `ui-monospace`, `SFMono-Regular`, `Menlo`, `Consolas`,
   `monospace`.
 
-No font is installed or loaded in this task. P1.4 should confirm the delivery
-method, performance, language coverage, and fallbacks before implementation.
+P1.4 adds no font dependency or network-loaded font. It implements Geist-first
+font-family tokens with the documented system fallbacks. A later typography or
+localization task must approve font delivery before assuming Geist glyphs are
+available.
 
 ### Type roles
 
@@ -221,7 +300,7 @@ method, performance, language coverage, and fallbacks before implementation.
 ### Multilingual and Devanagari strategy
 
 Geist must not be assumed to cover every required script. Before Hindi,
-Sanskrit, or other Indic content ships, P1.4 or a later localization task must:
+Sanskrit, or other Indic content ships, a later localization task must:
 
 - evaluate a compatible Devanagari family such as Noto Sans Devanagari;
 - test conjuncts, Vedic or transliteration marks where relevant, numerals, and
@@ -472,7 +551,8 @@ optional contextual panel. Navigation implementation is outside P1.3 and P1.4.
 ## 15. Dark mode
 
 Dark mode is an accessibility and working-environment option, not a decorative
-“cosmic” theme. It is defined here but must not be implemented until P1.4.
+“cosmic” theme. P1.4 implements it through `prefers-color-scheme`; no theme
+switcher or persistence layer exists.
 
 - Semantic tokens map to independently tested dark values.
 - Elevated surfaces use luminance and borders; they do not rely on shadow.
@@ -700,9 +780,9 @@ P1.4 will implement tokens. The naming contract is defined now.
    `--font-weight-semibold`.
 2. **Semantic tokens** describe product meaning and theme mapping:
    `--background`, `--foreground`, `--surface`, `--surface-elevated`,
-   `--primary`, `--primary-foreground`, `--muted`, `--muted-foreground`,
-   `--border`, `--input`, `--focus-ring`, `--success`, `--warning`, `--error`,
-   and `--information` (`--info` is not a second alias).
+   `--surface-muted`, `--primary`, `--primary-foreground`, `--text-muted`,
+   `--text-subtle`, `--border`, `--input`, `--focus-ring`, `--success`,
+   `--warning`, `--error`, and `--information`.
 3. **Foundation tokens** describe reusable non-color decisions:
    `--space-1`, `--space-4`, `--radius-sm`, `--radius-md`, `--shadow-sm`,
    `--duration-fast`.
@@ -724,9 +804,9 @@ P1.4 will implement tokens. The naming contract is defined now.
 - Component tokens require at least two real use cases or a documented
   accessibility/behavior constraint.
 
-## 25. Implementation boundary for the next task
+## 25. P1.4 implementation boundary
 
-The next implementation task is:
+The implementation task authorized by this foundation was:
 
 ### P1.4 — Design Token and Theme Implementation
 
@@ -756,6 +836,27 @@ P1.4 must not:
 
 P1.4 acceptance should include token consistency, light/dark contrast review,
 Tailwind mapping review, reduced-motion policy mapping, and no feature behavior.
+
+### P1.4 implementation record
+
+- Canonical tokens live in `styles/globals.css`.
+- Tailwind 4 uses CSS-first `@theme inline` mappings; there is no JavaScript
+  Tailwind configuration.
+- Light values are the root default.
+- Dark values remap semantic tokens under `prefers-color-scheme: dark`.
+- Tailwind integration aliases `surface-muted` to `muted` and `text-muted` to
+  `muted-foreground` for ergonomic utilities without duplicating raw values.
+- Typography uses Geist-first stacks with existing system fallbacks and no new
+  font dependency.
+- Reduced-motion, focus-ring, elevation, spacing, sizing, radius, border,
+  status, and chart tokens are implemented.
+- The homepage uses a single semantic surface to verify the mapping while
+  retaining its original two lines of content.
+- No component library, icon library, theme manager, component, form,
+  dashboard, navigation, API client, or astrology logic was added.
+
+The next incomplete task is **P1.5 — UI Primitive Foundation**, as defined in
+`ROADMAP.md`. P1.5 is not started by P1.4.
 
 ## 26. Explicit exclusions
 
