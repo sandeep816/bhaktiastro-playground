@@ -103,15 +103,15 @@ A component contract should document:
 
 ## State ownership
 
-| State | Preferred owner |
-| --- | --- |
-| Open/closed, selected tab, local disclosure | Component or pattern |
-| In-progress form values and validation | Feature |
-| Normalized result view model | Feature/product model layer |
-| Engine request, retry, cache, compatibility | Integration layer |
-| Current user and session | Auth/platform boundary |
-| Workspace, tenant, entitlements | SaaS shell/platform boundary |
-| Theme and locale | Application or channel shell |
+| State                                       | Preferred owner              |
+| ------------------------------------------- | ---------------------------- |
+| Open/closed, selected tab, local disclosure | Component or pattern         |
+| In-progress form values and validation      | Feature                      |
+| Normalized result view model                | Feature/product model layer  |
+| Engine request, retry, cache, compatibility | Integration layer            |
+| Current user and session                    | Auth/platform boundary       |
+| Workspace, tenant, entitlements             | SaaS shell/platform boundary |
+| Theme and locale                            | Application or channel shell |
 
 Do not introduce global state for convenience. Cross-cutting state requires a
 documented owner, lifecycle, persistence policy, and reset behavior.

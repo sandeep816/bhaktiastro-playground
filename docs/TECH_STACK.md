@@ -2,9 +2,22 @@
 
 ## Status
 
-No application stack has been selected. This repository intentionally contains
-documentation only. There is no framework scaffold, dependency manifest, build
-configuration, or hosting commitment.
+The application foundation uses Next.js 15, React 19, TypeScript, the App
+Router, Tailwind CSS, ESLint, Prettier, and pnpm. Hosting, visualization,
+integration, authentication, persistence, analytics, and product-level state
+choices remain deferred.
+
+## Accepted foundation
+
+| Area                  | Selection                  |
+| --------------------- | -------------------------- |
+| Application framework | Next.js 15 with App Router |
+| UI runtime            | React 19                   |
+| Language              | TypeScript                 |
+| Styling foundation    | Tailwind CSS               |
+| Static analysis       | ESLint                     |
+| Formatting            | Prettier and EditorConfig  |
+| Package manager       | pnpm                       |
 
 ## Selection principles
 
@@ -22,20 +35,20 @@ Future technology choices should:
 
 ## Capability areas to evaluate
 
-| Area | Required capabilities | Decision timing |
-| --- | --- | --- |
-| Language | Strong contracts, maintainability, browser and server support | Discovery |
-| UI framework | Component composition, accessibility, rendering flexibility | After journey prototype |
-| Styling | Tokens, themes, responsive layout, style isolation for embeds | With visual prototype |
-| Visualization | Accessible SVG/canvas strategy, interaction, performance | After chart experiments |
-| Schema validation | Runtime decoding of engine responses and useful errors | Before live integration |
-| Testing | Unit, component, accessibility, contract, and browser coverage | With first implementation |
-| API layer | Server-side credentials, timeouts, retries, observability | Before alpha |
-| Hosting | Required runtime, preview environments, rollback, regional needs | Before alpha |
-| Auth | Standards-based flows and secure application sessions | Before account features |
-| Data storage | Tenant isolation, encryption, retention, deletion, auditability | Before persistence |
-| Analytics | Consent, minimization, product questions, deletion support | Before beta |
-| WordPress | Isolation, packaging, compatibility, update mechanism | WordPress track |
+| Area              | Required capabilities                                            | Decision timing           |
+| ----------------- | ---------------------------------------------------------------- | ------------------------- |
+| Language          | Strong contracts, maintainability, browser and server support    | Discovery                 |
+| UI framework      | Component composition, accessibility, rendering flexibility      | After journey prototype   |
+| Styling           | Tokens, themes, responsive layout, style isolation for embeds    | With visual prototype     |
+| Visualization     | Accessible SVG/canvas strategy, interaction, performance         | After chart experiments   |
+| Schema validation | Runtime decoding of engine responses and useful errors           | Before live integration   |
+| Testing           | Unit, component, accessibility, contract, and browser coverage   | With first implementation |
+| API layer         | Server-side credentials, timeouts, retries, observability        | Before alpha              |
+| Hosting           | Required runtime, preview environments, rollback, regional needs | Before alpha              |
+| Auth              | Standards-based flows and secure application sessions            | Before account features   |
+| Data storage      | Tenant isolation, encryption, retention, deletion, auditability  | Before persistence        |
+| Analytics         | Consent, minimization, product questions, deletion support       | Before beta               |
+| WordPress         | Isolation, packaging, compatibility, update mechanism            | WordPress track           |
 
 ## Baseline technical expectations
 
@@ -102,8 +115,7 @@ Before selecting a significant technology:
 
 ## Explicitly deferred
 
-- Next.js or any other application framework.
-- Package manager and monorepo tooling.
-- CSS and component libraries.
+- Monorepo tooling and future package boundaries.
+- Component and design-system libraries.
 - Charting and visualization libraries.
 - Hosting, database, identity, analytics, CMS, and billing vendors.

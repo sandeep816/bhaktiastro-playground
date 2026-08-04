@@ -23,6 +23,25 @@ Exit criteria:
 - major technology and vendor choices are visibly marked as deferred;
 - future implementation has an explicit boundary and decision process.
 
+## 0.1.1 — Application foundation
+
+**Goal:** establish a minimal, validated application shell without product
+features.
+
+Deliverables:
+
+- Next.js 15 and React 19 with TypeScript and the App Router;
+- Tailwind CSS, ESLint, Prettier, pnpm, and absolute imports;
+- empty boundaries for future components, utilities, styles, and public assets;
+- a minimal homepage with no navigation or feature behavior.
+
+Exit criteria:
+
+- linting, formatting, type checking, and the production build pass without
+  warnings;
+- no astrology calculations, API integration, forms, authentication, shared UI
+  components, or business logic exist.
+
 ## 0.2 — Discovery and contract validation
 
 **Goal:** validate the first user journey and the engine integration contract.

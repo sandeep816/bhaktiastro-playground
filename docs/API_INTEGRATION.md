@@ -117,11 +117,11 @@ must not connect directly to private engine credentials from browser code.
 
 Candidate models:
 
-| Model | Strength | Tradeoff |
-| --- | --- | --- |
-| Hosted link or iframe | Strong isolation and simplest upgrades | Less native layout and navigation |
-| Web component/embed | More native page composition | Style, runtime, and compatibility complexity |
-| Plugin with blocks | Best author workflow and server-side configuration | Highest maintenance and security surface |
+| Model                 | Strength                                           | Tradeoff                                     |
+| --------------------- | -------------------------------------------------- | -------------------------------------------- |
+| Hosted link or iframe | Strong isolation and simplest upgrades             | Less native layout and navigation            |
+| Web component/embed   | More native page composition                       | Style, runtime, and compatibility complexity |
+| Plugin with blocks    | Best author workflow and server-side configuration | Highest maintenance and security surface     |
 
 Any selected model must define:
 

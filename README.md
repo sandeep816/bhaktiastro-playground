@@ -10,9 +10,10 @@ presentation, and the adapters required to consume engine capabilities.
 
 ## Repository status
 
-The repository is currently in its documentation-only foundation phase. There
-is no application code, framework setup, package manifest, or dependency
-configuration yet.
+The repository now contains the minimal application foundation: Next.js 15,
+React 19, TypeScript, the App Router, Tailwind CSS, ESLint, Prettier, and pnpm.
+Feature work, engine integration, authentication, forms, shared components, and
+business logic have not started.
 
 ## Product goals
 
@@ -35,17 +36,17 @@ configuration yet.
 
 ## Documentation map
 
-| Document | Purpose |
-| --- | --- |
-| [Master plan](docs/MASTER.md) | Source of truth, principles, decisions, and document map |
-| [Product vision](docs/PRODUCT_VISION.md) | Audience, outcomes, goals, and non-goals |
-| [Architecture](docs/ARCHITECTURE.md) | System boundaries, layers, and folder strategy |
-| [Roadmap](docs/ROADMAP.md) | Phased release plan and exit criteria |
-| [Technology stack](docs/TECH_STACK.md) | Technology selection principles and candidate capabilities |
-| [UI guidelines](docs/UI_GUIDELINES.md) | Visual, interaction, responsive, and accessibility standards |
-| [Components](docs/COMPONENTS.md) | Proposed component taxonomy and contracts |
+| Document                                   | Purpose                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------ |
+| [Master plan](docs/MASTER.md)              | Source of truth, principles, decisions, and document map           |
+| [Product vision](docs/PRODUCT_VISION.md)   | Audience, outcomes, goals, and non-goals                           |
+| [Architecture](docs/ARCHITECTURE.md)       | System boundaries, layers, and folder strategy                     |
+| [Roadmap](docs/ROADMAP.md)                 | Phased release plan and exit criteria                              |
+| [Technology stack](docs/TECH_STACK.md)     | Technology selection principles and candidate capabilities         |
+| [UI guidelines](docs/UI_GUIDELINES.md)     | Visual, interaction, responsive, and accessibility standards       |
+| [Components](docs/COMPONENTS.md)           | Proposed component taxonomy and contracts                          |
 | [API integration](docs/API_INTEGRATION.md) | Future engine API, WordPress, SaaS, and authentication integration |
-| [Changelog](docs/CHANGELOG.md) | Human-readable history of repository changes |
+| [Changelog](docs/CHANGELOG.md)             | Human-readable history of repository changes                       |
 
 ## Working agreement
 
@@ -56,5 +57,6 @@ changelog.
 
 ## Current milestone
 
-See [ROADMAP.md](docs/ROADMAP.md) for release phases. The present milestone is
-`0.1 — Documentation foundation`.
+See [ROADMAP.md](docs/ROADMAP.md) for release phases. The documentation and
+application foundations are complete; product discovery and contract validation
+remain the next milestone.

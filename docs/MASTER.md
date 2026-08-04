@@ -74,28 +74,28 @@ It must never copy engine logic into presentation components.
 
 ## Documentation ownership
 
-| Topic | Owning document |
-| --- | --- |
-| Product promise, audiences, use cases | `PRODUCT_VISION.md` |
-| System design and folder boundaries | `ARCHITECTURE.md` |
-| Release sequence and milestone criteria | `ROADMAP.md` |
-| Technology evaluation and constraints | `TECH_STACK.md` |
-| Experience and accessibility rules | `UI_GUIDELINES.md` |
-| UI taxonomy and component responsibilities | `COMPONENTS.md` |
+| Topic                                         | Owning document      |
+| --------------------------------------------- | -------------------- |
+| Product promise, audiences, use cases         | `PRODUCT_VISION.md`  |
+| System design and folder boundaries           | `ARCHITECTURE.md`    |
+| Release sequence and milestone criteria       | `ROADMAP.md`         |
+| Technology evaluation and constraints         | `TECH_STACK.md`      |
+| Experience and accessibility rules            | `UI_GUIDELINES.md`   |
+| UI taxonomy and component responsibilities    | `COMPONENTS.md`      |
 | Engine, WordPress, SaaS, and auth integration | `API_INTEGRATION.md` |
-| Repository history | `CHANGELOG.md` |
+| Repository history                            | `CHANGELOG.md`       |
 
 ## Decision status
 
-| Decision | Status | Current direction |
-| --- | --- | --- |
-| Engine separation | Accepted | Remote, versioned contract; no domain logic duplication |
-| Application framework | Deferred | Select after prototype requirements are understood |
-| API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning |
-| WordPress delivery model | Deferred | Compare embed, web component, and plugin shell |
-| SaaS tenancy model | Deferred | Design tenant context at boundaries before implementation |
-| Authentication provider | Deferred | Use standards-based auth behind an application session |
-| Persistence and retention | Deferred | Minimize storage until privacy requirements are approved |
+| Decision                        | Status   | Current direction                                         |
+| ------------------------------- | -------- | --------------------------------------------------------- |
+| Engine separation               | Accepted | Remote, versioned contract; no domain logic duplication   |
+| Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router          |
+| API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning              |
+| WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
+| SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
+| Authentication provider         | Deferred | Use standards-based auth behind an application session    |
+| Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved  |
 
 ## Change discipline
 

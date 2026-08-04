@@ -18,12 +18,22 @@ milestone labels and dates.
 - Technology selection principles with all application choices deferred.
 - UI, accessibility, component, and visualization guidelines.
 - Future engine API, WordPress, SaaS, and authentication integration direction.
+- Minimal Next.js 15 and React 19 application foundation using TypeScript and
+  the App Router.
+- Tailwind CSS, ESLint, Prettier, EditorConfig, pnpm, and absolute import
+  configuration.
+- Empty `components`, `lib`, and `public` boundaries for future work.
+- Minimal homepage identifying the playground and its purpose.
+
+### Changed
+
+- Recorded the application framework and foundation tooling as accepted
+  technology decisions.
 
 ### Constraints
 
-- No application code has been created.
-- No framework has been initialized.
-- No dependencies or package manifest have been added.
+- No astrology calculations, API integration, forms, authentication, shared UI
+  components, or business logic have been introduced.
 
 ## Changelog practice
 
