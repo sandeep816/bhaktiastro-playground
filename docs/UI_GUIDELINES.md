@@ -1,5 +1,12 @@
 # UI Guidelines
 
+## Relationship to the design system
+
+This document owns product-level experience, content, and interaction guidance.
+[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) is the normative source for visual
+foundations, semantic tokens, responsive layout patterns, accessibility
+requirements, component naming, and theme intent.
+
 ## Experience character
 
 BhaktiAstro Playground should feel calm, clear, contemplative, and precise.

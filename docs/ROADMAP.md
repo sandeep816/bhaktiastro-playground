@@ -42,6 +42,47 @@ Exit criteria:
 - no astrology calculations, API integration, forms, authentication, shared UI
   components, or business logic exist.
 
+## P1.3 — Design system foundation
+
+**Goal:** define a reusable, accessible, and spiritually refined visual system
+without changing application code.
+
+Deliverables:
+
+- product personality and restrained visual direction;
+- semantic color, typography, spacing, sizing, radius, border, and elevation
+  systems;
+- responsive layouts, accessibility requirements, component naming, states,
+  and data-visualization rules;
+- astrology-specific presentation guidance that remains separate from
+  technical status and engine logic;
+- an explicit implementation boundary for P1.4.
+
+Exit criteria:
+
+- `DESIGN_SYSTEM.md` is consistent with product, UI, component, and
+  architecture boundaries;
+- light and dark mode intent is documented without CSS or theme implementation;
+- no dependencies, components, pages, or application configuration are changed.
+
+## P1.4 — Design token and theme implementation
+
+**Goal:** implement the approved foundation as theme tokens without building
+product components or the application shell.
+
+Candidate work:
+
+- CSS variables and Tailwind theme mapping;
+- initial light and dark semantic palettes with recorded contrast results;
+- typography, spacing, sizing, radius, border, shadow, and motion tokens;
+- approved font loading and multilingual fallback validation.
+
+Exclusions:
+
+- shadcn/ui or another component library;
+- dashboard shell, navigation, forms, charts, API integration, authentication,
+  or astrology calculations.
+
 ## 0.2 — Discovery and contract validation
 
 **Goal:** validate the first user journey and the engine integration contract.

@@ -80,6 +80,7 @@ It must never copy engine logic into presentation components.
 | System design and folder boundaries           | `ARCHITECTURE.md`    |
 | Release sequence and milestone criteria       | `ROADMAP.md`         |
 | Technology evaluation and constraints         | `TECH_STACK.md`      |
+| Design foundations, tokens, and naming        | `DESIGN_SYSTEM.md`   |
 | Experience and accessibility rules            | `UI_GUIDELINES.md`   |
 | UI taxonomy and component responsibilities    | `COMPONENTS.md`      |
 | Engine, WordPress, SaaS, and auth integration | `API_INTEGRATION.md` |
@@ -91,6 +92,7 @@ It must never copy engine logic into presentation components.
 | ------------------------------- | -------- | --------------------------------------------------------- |
 | Engine separation               | Accepted | Remote, versioned contract; no domain logic duplication   |
 | Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router          |
+| Design system direction         | Accepted | Deep indigo, neutral surfaces, muted gold; WCAG 2.2 AA    |
 | API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning              |
 | WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
 | SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |

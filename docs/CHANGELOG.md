@@ -2,9 +2,9 @@
 
 All notable changes to BhaktiAstro Playground will be documented here.
 
-The repository is documentation-only today. Version headings will follow
-semantic versioning when distributable software exists. Until then, entries use
-milestone labels and dates.
+The repository contains an application foundation but no distributable product
+release. Version headings will follow semantic versioning when distributable
+software exists. Until then, entries use milestone labels and dates.
 
 ## Unreleased
 
@@ -24,11 +24,18 @@ milestone labels and dates.
   configuration.
 - Empty `components`, `lib`, and `public` boundaries for future work.
 - Minimal homepage identifying the playground and its purpose.
+- Complete design-system foundation covering visual direction, semantic color,
+  typography, spacing, sizing, radius, elevation, responsive layouts,
+  accessibility, component conventions, data visualization, and
+  astrology-specific presentation.
 
 ### Changed
 
 - Recorded the application framework and foundation tooling as accepted
   technology decisions.
+- Established P1.4 Design Token and Theme Implementation as the next
+  design-system task, with component and feature implementation explicitly
+  excluded.
 
 ### Constraints
 

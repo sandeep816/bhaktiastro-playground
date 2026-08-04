@@ -1,5 +1,12 @@
 # Component Architecture
 
+## Relationship to the design system
+
+This document owns component boundaries, contracts, state ownership, and
+maturity. [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) owns component naming, visual
+foundations, standard state treatments, token layers, and accessibility
+requirements. Neither document authorizes component implementation by itself.
+
 ## Purpose
 
 This document defines a future component taxonomy and ownership model. It does
