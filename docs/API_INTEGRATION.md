@@ -7,6 +7,23 @@ explicit, versioned integration boundary. This document describes the intended
 contract, failure model, security posture, and future WordPress, SaaS, and
 authentication integration. Exact endpoints and vendors are deferred.
 
+## Current readiness
+
+No API integration is implemented. This repository does not define an engine
+base URL, environment variable, endpoint path, authoritative request or
+response schema, error envelope, CORS policy, health endpoint, credential
+model, or supported compatibility window.
+
+Real-data integration is therefore blocked pending engine-owned evidence. The
+current readiness and prerequisite classification are recorded in
+[Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).
+HTTPS JSON and explicit versioning remain proposed rather than assumed facts.
+
+For the first integration slice, a trusted server-side adapter is preferred
+when credentials, sensitive inputs, CORS, or normalization require it. Direct
+browser-to-engine requests are rejected by default until a public access
+contract proves them safe.
+
 ## Boundary rules
 
 - The engine remains the source of truth for calculations and domain rules.
@@ -75,6 +92,21 @@ must not be rendered to the user.
 - Never place sensitive requests in shared public caches.
 - Include engine version and relevant calculation parameters in any cache key.
 - Define stale and invalidation behavior before enabling caching.
+
+## Environment and development policy
+
+- A server-only engine base URL is preferred; the proposed name is
+  `BHAKTIASTRO_API_URL`.
+- A `NEXT_PUBLIC_` base URL must not be introduced unless direct browser access
+  is explicitly approved and requires no secret.
+- Missing required configuration must fail clearly rather than select an
+  implicit production or mock target.
+- Structural placeholders and sanitized, version-labelled engine fixtures may
+  support future prototypes.
+- Fabricated astrology values must not be presented as real, and API failure
+  must never silently return fake successful data.
+- Environment files and variable names remain deferred until the access model
+  is authoritative.
 
 ## Privacy and security
 

@@ -121,23 +121,30 @@ components, API integration, authentication, or astrology logic.
 
 ## 0.2 — Discovery and contract validation
 
-**Goal:** validate the first user journey and the engine integration contract.
+**Goal:** reconcile the implemented repository foundation, identify the
+contracts required by the first user journey, and prevent implementation from
+depending on unvalidated engine assumptions.
 
-Candidate work:
+**Status:** Implemented as a repository validation gate. External engine
+contract specification remains blocked on engine-owned evidence.
 
-- select one narrow, representative experience;
-- map its inputs, outputs, error cases, and loading behavior;
-- review engine API capabilities, schema, versioning, and environments;
-- prototype low-fidelity user flows and domain visualizations;
-- conduct privacy, accessibility, and threat-model reviews;
-- define measurable acceptance criteria.
+Delivered:
 
-Exit criteria:
+- exact repository, dependency, script, page, token, and public UI inventories;
+- source-to-document component and design-token validation;
+- accessibility support and untested-boundary record;
+- proposed shell, navigation, route, state, form, theme, environment, error,
+  privacy, performance, and testing contracts;
+- API readiness and engine prerequisite classification;
+- mock-data policy, discrepancy register, risk register, and decision register;
+- one evidence-based next task with explicit scope.
 
-- a tested journey and prioritized requirements;
-- a documented engine contract with representative fixtures;
-- recorded decisions for framework, testing approach, and deployment target;
-- no unresolved blocker for a thin implementation slice.
+The original assumption that repository discovery could also validate a tested
+engine journey was too broad: no authoritative API description, base URL, or
+fixture is available here. The next recommended task is **BhaktiAstro Engine API
+Contract Specification**, defined in
+`DISCOVERY_AND_CONTRACT_VALIDATION.md`. It precedes runtime integration and does
+not authorize an application shell.
 
 ## 0.3 — Visual prototype
 
@@ -145,7 +152,7 @@ Exit criteria:
 
 Candidate work:
 
-- establish initial design tokens and accessible primitives;
+- apply and evaluate the established design tokens and accessible primitives;
 - prototype input, loading, error, summary, and detail states;
 - verify responsive and keyboard behavior;
 - validate chart rendering performance and comprehension;

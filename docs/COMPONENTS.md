@@ -9,8 +9,9 @@ requirements. Neither document authorizes component implementation by itself.
 
 ## Purpose
 
-This document defines a future component taxonomy and ownership model. It does
-not prescribe a framework or authorize implementation.
+This document defines the component taxonomy and ownership model. It records
+the implemented P1.5 primitive slice while keeping all other categories
+future-facing. It does not authorize additional implementation.
 
 ## Component principles
 
@@ -66,6 +67,12 @@ Public imports come from `components/ui/index.ts`. Internal class composition
 and shared field styling are not public component contracts. All styling
 consumes semantic Tailwind mappings; the primitives contain no raw color
 values, product state, engine knowledge, or client-only state.
+
+The public barrel contains 10 primitive families, 18 runtime export names, and
+14 TypeScript type export names. None of the current primitives declares a
+Client Component boundary. Exact props, limitations, native semantics, and
+deferred behavior are inventoried in
+[Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).
 
 Vertical separators, custom selects, icon-only buttons, dismissible alerts,
 domain form composition, navigation, overlays, and the remaining proposed

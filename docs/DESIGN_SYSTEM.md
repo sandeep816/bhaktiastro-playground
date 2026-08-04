@@ -8,7 +8,7 @@
 - **Scope:** Product-wide visual, interaction, accessibility, and naming rules
 - **Applies to:** Dashboard, Panchang, Kundali, Matchmaking, Prediction,
   Reports, validation tools, Settings, and future SaaS screens
-- **Next task:** 0.2 — Discovery and Contract Validation
+- **Next task:** BhaktiAstro Engine API Contract Specification
 
 This document is the normative design-system foundation for BhaktiAstro
 Playground. It expands the experience rules in
@@ -178,6 +178,10 @@ The following exact values are the approved initial implementation palette.
 They are defined once in `styles/globals.css`; Tailwind theme variables map to
 these semantic values.
 
+P1.4 maps these values directly to semantic variables. Separate raw color
+aliases remain deferred until demonstrated reuse or additional theme
+complexity justifies that layer.
+
 | Semantic token             | Light     | Dark      |
 | -------------------------- | --------- | --------- |
 | `--background`             | `#f8f7f4` | `#11131a` |
@@ -252,8 +256,8 @@ They must not be the only cue for interactive controls or meaningful state.
 
 ### Font direction
 
-The current project has no configured application font. The approved future
-direction is:
+The project has no font package, local font file, or network font loader. The
+implemented application stack is:
 
 - **Interface and report sans:** Geist;
 - **Technical and numeric monospace:** Geist Mono;
@@ -599,7 +603,8 @@ The mandatory target is **WCAG 2.2 Level AA** for supported journeys.
 ## 17. Component naming
 
 Use PascalCase component names based on purpose rather than appearance.
-Implementation is deferred.
+P1.5 implements the bounded primitive names recorded in `COMPONENTS.md`;
+remaining examples are future naming guidance, not approved components.
 
 | Category         | Naming rule                                   | Examples                                                         |
 | ---------------- | --------------------------------------------- | ---------------------------------------------------------------- |
@@ -772,7 +777,8 @@ These rules describe future forms; no form is implemented in P1.3.
 
 ## 24. Token naming convention
 
-P1.4 will implement tokens. The naming contract is defined now.
+P1.4 implements the current token foundation. The naming contract governs that
+implementation and future additions.
 
 ### Token layers
 
@@ -857,8 +863,9 @@ Tailwind mapping review, reduced-motion policy mapping, and no feature behavior.
   dashboard, navigation, API client, or astrology logic was added.
 
 P1.5 subsequently implemented the bounded project-owned primitive inventory
-recorded in `COMPONENTS.md`. The next incomplete task is **0.2 — Discovery and
-Contract Validation**, as defined in `ROADMAP.md`.
+recorded in `COMPONENTS.md`. Milestone 0.2 validated the repository contracts
+and identified the **BhaktiAstro Engine API Contract Specification** as the next
+prerequisite; it does not authorize shell or navigation implementation.
 
 ## 26. Explicit exclusions
 

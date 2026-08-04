@@ -86,8 +86,22 @@ error model before reaching the UI.
 
 ## Folder strategy
 
-Only documentation exists today. The following is a future-oriented strategy,
-not a direction to create these folders now:
+The repository currently contains one Next.js App Router application at the
+root, one homepage, a canonical token stylesheet, project-owned UI primitives,
+and documentation:
+
+```text
+/
+├── app/                     # Current root layout and homepage
+├── components/ui/           # Current public primitive implementation
+├── lib/                     # Private shared implementation helpers
+├── styles/globals.css       # Canonical tokens and Tailwind mappings
+├── public/                  # Reserved; no product assets yet
+└── docs/                    # Product and architecture documentation
+```
+
+The following remains a future-oriented strategy, not a direction to create
+these folders now:
 
 ```text
 /
@@ -133,8 +147,9 @@ Shared code should be promoted only after real reuse is demonstrated. A
 - Birth data should be transmitted only to services required for the active
   request.
 - Browser storage must not contain sensitive data by default.
-- Server and client responsibilities will be selected after framework and
-  hosting decisions, but the security boundary applies regardless.
+- Server and client responsibilities will be selected per validated journey
+  and engine contract. The accepted Next.js foundation does not weaken the
+  security boundary.
 
 ## Future WordPress architecture
 
@@ -176,11 +191,21 @@ composed around the core experience instead of forking it.
 - **Portability:** product contracts must not depend on a single framework or
   host API.
 
+## Current validation boundary
+
+The repository-local architecture and UI foundation are validated in
+[Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).
+Real-data work remains blocked until engine-owned API, environment, schema,
+error, time-zone, CORS, health, and compatibility contracts are authoritative.
+A server-side integration adapter is preferred when credentials, privacy, or
+normalization require a trusted boundary; direct browser access is not the
+default.
+
 ## Deferred decisions
 
-- Application and rendering framework.
 - Monorepo tooling and package boundaries.
 - State management and data-fetching libraries.
+- Application shell, navigation, and route expansion.
 - Hosting and edge/runtime provider.
 - Engine transport details and generated-client tooling.
 - WordPress distribution model.

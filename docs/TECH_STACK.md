@@ -33,22 +33,22 @@ Future technology choices should:
 - avoid locking product contracts to a framework or vendor;
 - have a healthy maintenance and security posture.
 
-## Capability areas to evaluate
+## Capability and decision status
 
-| Area              | Required capabilities                                            | Decision timing           |
-| ----------------- | ---------------------------------------------------------------- | ------------------------- |
-| Language          | Strong contracts, maintainability, browser and server support    | Discovery                 |
-| UI framework      | Component composition, accessibility, rendering flexibility      | After journey prototype   |
-| Styling           | Tokens, themes, responsive layout, style isolation for embeds    | With visual prototype     |
-| Visualization     | Accessible SVG/canvas strategy, interaction, performance         | After chart experiments   |
-| Schema validation | Runtime decoding of engine responses and useful errors           | Before live integration   |
-| Testing           | Unit, component, accessibility, contract, and browser coverage   | With first implementation |
-| API layer         | Server-side credentials, timeouts, retries, observability        | Before alpha              |
-| Hosting           | Required runtime, preview environments, rollback, regional needs | Before alpha              |
-| Auth              | Standards-based flows and secure application sessions            | Before account features   |
-| Data storage      | Tenant isolation, encryption, retention, deletion, auditability  | Before persistence        |
-| Analytics         | Consent, minimization, product questions, deletion support       | Before beta               |
-| WordPress         | Isolation, packaging, compatibility, update mechanism            | WordPress track           |
+| Area              | Required capabilities                                            | Status or timing                 |
+| ----------------- | ---------------------------------------------------------------- | -------------------------------- |
+| Language          | Strong contracts, maintainability, browser and server support    | Accepted: TypeScript             |
+| UI framework      | Component composition, accessibility, rendering flexibility      | Accepted: Next.js and React      |
+| Styling           | Tokens, themes, responsive layout, style isolation for embeds    | Accepted foundation: Tailwind 4  |
+| Visualization     | Accessible SVG/canvas strategy, interaction, performance         | After chart experiments          |
+| Schema validation | Runtime decoding of engine responses and useful errors           | Before live integration          |
+| Testing           | Unit, component, accessibility, contract, and browser coverage   | Before first relevant behavior   |
+| API layer         | Server-side credentials, timeouts, retries, observability        | After API contract specification |
+| Hosting           | Required runtime, preview environments, rollback, regional needs | Before alpha                     |
+| Auth              | Standards-based flows and secure application sessions            | Before account features          |
+| Data storage      | Tenant isolation, encryption, retention, deletion, auditability  | Before persistence               |
+| Analytics         | Consent, minimization, product questions, deletion support       | Before beta                      |
+| WordPress         | Isolation, packaging, compatibility, update mechanism            | WordPress track                  |
 
 ## Baseline technical expectations
 
@@ -116,6 +116,11 @@ Before selecting a significant technology:
 ## Explicitly deferred
 
 - Monorepo tooling and future package boundaries.
-- Component and design-system libraries.
+- Third-party component and design-system libraries.
 - Charting and visualization libraries.
 - Hosting, database, identity, analytics, CMS, and billing vendors.
+
+The next technology decision is not a library selection. The engine contract
+must first establish transport, schemas, environments, credentials, and runtime
+validation needs. See
+[Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).

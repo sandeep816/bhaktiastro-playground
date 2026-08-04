@@ -74,32 +74,34 @@ It must never copy engine logic into presentation components.
 
 ## Documentation ownership
 
-| Topic                                         | Owning document      |
-| --------------------------------------------- | -------------------- |
-| Product promise, audiences, use cases         | `PRODUCT_VISION.md`  |
-| System design and folder boundaries           | `ARCHITECTURE.md`    |
-| Release sequence and milestone criteria       | `ROADMAP.md`         |
-| Technology evaluation and constraints         | `TECH_STACK.md`      |
-| Design foundations, tokens, and naming        | `DESIGN_SYSTEM.md`   |
-| Experience and accessibility rules            | `UI_GUIDELINES.md`   |
-| UI taxonomy and component responsibilities    | `COMPONENTS.md`      |
-| Engine, WordPress, SaaS, and auth integration | `API_INTEGRATION.md` |
-| Repository history                            | `CHANGELOG.md`       |
+| Topic                                         | Owning document                        |
+| --------------------------------------------- | -------------------------------------- |
+| Product promise, audiences, use cases         | `PRODUCT_VISION.md`                    |
+| System design and folder boundaries           | `ARCHITECTURE.md`                      |
+| Release sequence and milestone criteria       | `ROADMAP.md`                           |
+| Technology evaluation and constraints         | `TECH_STACK.md`                        |
+| Design foundations, tokens, and naming        | `DESIGN_SYSTEM.md`                     |
+| Experience and accessibility rules            | `UI_GUIDELINES.md`                     |
+| UI taxonomy and component responsibilities    | `COMPONENTS.md`                        |
+| Engine, WordPress, SaaS, and auth integration | `API_INTEGRATION.md`                   |
+| Current-state and contract validation         | `DISCOVERY_AND_CONTRACT_VALIDATION.md` |
+| Repository history                            | `CHANGELOG.md`                         |
 
 ## Decision status
 
-| Decision                        | Status   | Current direction                                         |
-| ------------------------------- | -------- | --------------------------------------------------------- |
-| Engine separation               | Accepted | Remote, versioned contract; no domain logic duplication   |
-| Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router          |
-| Design system direction         | Accepted | Deep indigo, neutral surfaces, muted gold; WCAG 2.2 AA    |
-| Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes  |
-| UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components   |
-| API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning              |
-| WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
-| SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
-| Authentication provider         | Deferred | Use standards-based auth behind an application session    |
-| Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved  |
+| Decision                        | Status   | Current direction                                           |
+| ------------------------------- | -------- | ----------------------------------------------------------- |
+| Engine separation               | Accepted | Remote, versioned contract; no domain logic duplication     |
+| Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router            |
+| Design system direction         | Accepted | Deep indigo, neutral surfaces, muted gold; WCAG 2.2 AA      |
+| Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes    |
+| UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components     |
+| API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning                |
+| Engine integration readiness    | Blocked  | Needs authoritative API, environment, and fixture contracts |
+| WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell              |
+| SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation   |
+| Authentication provider         | Deferred | Use standards-based auth behind an application session      |
+| Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved    |
 
 ## Change discipline
 

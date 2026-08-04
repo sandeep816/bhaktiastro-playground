@@ -36,6 +36,9 @@ software exists. Until then, entries use milestone labels and dates.
   loading indicators.
 - Explicit primitive exports through `components/ui/index.ts`.
 - Compact homepage primitive preview without a product workflow.
+- Discovery and contract validation record covering the current repository,
+  public UI exports, tokens, accessibility, future shell/routes, engine/API
+  prerequisites, privacy, testing, discrepancies, risks, and decisions.
 
 ### Changed
 
@@ -51,6 +54,10 @@ software exists. Until then, entries use milestone labels and dates.
 - Completed P1.5 with a native-first implementation and no new dependencies;
   automated component testing remains deferred until a test foundation is
   approved.
+- Reconciled stale architecture, technology, roadmap, component, design-system,
+  and API-readiness statements with the implemented foundation.
+- Completed the repository-local 0.2 validation gate and identified
+  BhaktiAstro Engine API Contract Specification as the next prerequisite.
 
 ### Constraints
 
