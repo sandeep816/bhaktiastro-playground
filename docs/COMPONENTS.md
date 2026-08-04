@@ -45,6 +45,32 @@ Small accessible building blocks:
 
 Primitives must not know about astrology or engine transport.
 
+#### P1.5 implemented inventory
+
+The first primitive slice is project-owned and dependency-free:
+
+| Primitive                      | Contract summary                                                                                                                         |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button`                       | Native button; primary, secondary, outline, ghost, and destructive variants; small, medium, and large sizes; disabled and loading states |
+| `Input`                        | Native text input with disabled, read-only, placeholder, focus, and `aria-invalid` styling                                               |
+| `Textarea`                     | Native multiline input with the same field states and vertical resize                                                                    |
+| `Select`                       | Native single select; no custom listbox, search, multi-select, or portal behavior                                                        |
+| `Label`                        | Native label with `htmlFor` association and a visual disabled state                                                                      |
+| `Card`                         | Minimal header, title, description, content, and footer composition                                                                      |
+| `Badge`                        | Neutral and technical information, success, warning, and error variants                                                                  |
+| `Alert`                        | Technical status container with title and description composition; urgent errors use `alert`, other statuses use `status`                |
+| `Separator`                    | Horizontal native separator; decorative by default and optionally semantic                                                               |
+| `Spinner` / `LoadingIndicator` | Accessible loading label with small, medium, and large sizes and reduced-motion compliance                                               |
+
+Public imports come from `components/ui/index.ts`. Internal class composition
+and shared field styling are not public component contracts. All styling
+consumes semantic Tailwind mappings; the primitives contain no raw color
+values, product state, engine knowledge, or client-only state.
+
+Vertical separators, custom selects, icon-only buttons, dismissible alerts,
+domain form composition, navigation, overlays, and the remaining proposed
+taxonomy are deferred.
+
 ### Patterns
 
 Reusable interaction compositions:
@@ -157,3 +183,8 @@ When implementation begins, reusable components should include:
 - visual regression coverage where appearance communicates meaning;
 - contract tests for integration-facing view models;
 - a changelog entry for breaking changes.
+
+P1.5 has no approved automated test framework. Its initial primitive contracts
+therefore use format, lint, typecheck, production-build, and static
+accessibility validation. Automated behavior, accessibility, and visual
+regression coverage remain required before candidate or stable maturity.

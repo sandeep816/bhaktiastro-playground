@@ -31,6 +31,11 @@ software exists. Until then, entries use milestone labels and dates.
 - Semantic light and dark theme tokens for color, typography, spacing, sizing,
   radius, borders, elevation, motion, focus, technical status, and chart data.
 - Tailwind 4 CSS-first mappings for the approved semantic token system.
+- Project-owned, dependency-free UI primitives for buttons, native fields,
+  labels, cards, technical badges and alerts, horizontal separators, and
+  loading indicators.
+- Explicit primitive exports through `components/ui/index.ts`.
+- Compact homepage primitive preview without a product workflow.
 
 ### Changed
 
@@ -43,11 +48,15 @@ software exists. Until then, entries use milestone labels and dates.
   Geist-first font stacks, and a minimal homepage token preview.
 - Established P1.5 UI Primitive Foundation as the next incomplete task without
   pre-authorizing a component library.
+- Completed P1.5 with a native-first implementation and no new dependencies;
+  automated component testing remains deferred until a test foundation is
+  approved.
 
 ### Constraints
 
-- No astrology calculations, API integration, forms, authentication, shared UI
-  components, or business logic have been introduced.
+- No astrology calculations, API integration, authentication, domain forms,
+  dashboard shell, navigation, domain components, or business logic have been
+  introduced.
 
 ## Changelog practice
 

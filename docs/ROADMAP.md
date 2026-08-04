@@ -99,16 +99,25 @@ Exit criteria:
 **Goal:** establish the first accessible primitive component contracts and
 implement only the approved primitive scope.
 
-Candidate work:
+**Status:** Implemented.
 
-- confirm primitive inventory and state contracts;
-- decide whether primitives are built locally or whether a library such as
-  shadcn/ui should be proposed through a separate dependency decision;
-- implement and verify accessibility, keyboard behavior, theme-token usage, and
-  documentation for the selected primitives.
+Delivered:
 
-P1.5 does not automatically authorize shadcn/ui, a dashboard shell, navigation,
-forms, domain components, API integration, authentication, or astrology logic.
+- project-owned `Button`, `Input`, `Textarea`, native `Select`, `Label`, `Card`,
+  `Badge`, `Alert`, `Separator`, and `Spinner`/`LoadingIndicator` primitives;
+- explicit public exports from `components/ui/index.ts`;
+- semantic-token styling for light and dark modes;
+- native semantics, visible focus, disabled, invalid, read-only, loading, and
+  reduced-motion behavior where applicable;
+- a compact homepage preview with no product workflow or business logic.
+
+No component, class-composition, icon, or accessibility dependency was added.
+Automated component and accessibility tests remain deferred until a test
+foundation is approved; P1.5 was validated with formatting, linting, type
+checking, production build, and static accessibility review.
+
+P1.5 does not authorize a dashboard shell, navigation, domain forms, domain
+components, API integration, authentication, or astrology logic.
 
 ## 0.2 — Discovery and contract validation
 

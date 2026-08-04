@@ -4,10 +4,11 @@
 
 - **Foundation milestone:** P1.3 — Design System Foundation
 - **Implementation milestone:** P1.4 — Implemented
+- **Primitive milestone:** P1.5 — Implemented
 - **Scope:** Product-wide visual, interaction, accessibility, and naming rules
 - **Applies to:** Dashboard, Panchang, Kundali, Matchmaking, Prediction,
   Reports, validation tools, Settings, and future SaaS screens
-- **Next task:** P1.5 — UI Primitive Foundation
+- **Next task:** 0.2 — Discovery and Contract Validation
 
 This document is the normative design-system foundation for BhaktiAstro
 Playground. It expands the experience rules in
@@ -16,9 +17,9 @@ Playground. It expands the experience rules in
 application code.
 
 The current application implements the approved foundation as CSS custom
-properties with Tailwind 4 mappings and system-preference light/dark values. It
-does not include a component library, icon library, theme switcher, or font
-loader.
+properties with Tailwind 4 mappings and system-preference light/dark values.
+P1.5 adds a bounded set of project-owned, native-first primitives without a
+third-party component library, icon library, theme switcher, or font loader.
 
 ## 1. Design principles
 
@@ -855,8 +856,9 @@ Tailwind mapping review, reduced-motion policy mapping, and no feature behavior.
 - No component library, icon library, theme manager, component, form,
   dashboard, navigation, API client, or astrology logic was added.
 
-The next incomplete task is **P1.5 — UI Primitive Foundation**, as defined in
-`ROADMAP.md`. P1.5 is not started by P1.4.
+P1.5 subsequently implemented the bounded project-owned primitive inventory
+recorded in `COMPONENTS.md`. The next incomplete task is **0.2 — Discovery and
+Contract Validation**, as defined in `ROADMAP.md`.
 
 ## 26. Explicit exclusions
 

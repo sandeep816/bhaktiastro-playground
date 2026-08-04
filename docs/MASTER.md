@@ -94,6 +94,7 @@ It must never copy engine logic into presentation components.
 | Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router          |
 | Design system direction         | Accepted | Deep indigo, neutral surfaces, muted gold; WCAG 2.2 AA    |
 | Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes  |
+| UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components   |
 | API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning              |
 | WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
 | SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
