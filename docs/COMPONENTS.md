@@ -1,0 +1,152 @@
+# Component Architecture
+
+## Purpose
+
+This document defines a future component taxonomy and ownership model. It does
+not prescribe a framework or authorize implementation.
+
+## Component principles
+
+- Components receive explicit, presentation-ready data.
+- Engine request or response objects do not cross into visual components.
+- Accessibility behavior is part of the component contract.
+- Composition is preferred over large configuration surfaces.
+- State is kept as close as possible to the interaction that owns it.
+- Shared components are created from demonstrated reuse, not predicted reuse.
+- Channel-specific behavior is wrapped at the edge.
+
+## Proposed taxonomy
+
+### Foundations
+
+Design tokens and non-visual policies:
+
+- color, typography, spacing, sizing, and elevation;
+- motion and reduced-motion rules;
+- breakpoints or container-query conventions;
+- iconography and domain symbol semantics;
+- localization and formatting conventions.
+
+### Primitives
+
+Small accessible building blocks:
+
+- button, link, icon, and text;
+- text field, select, checkbox, radio, and field message;
+- heading, divider, surface, stack, cluster, and grid;
+- dialog, disclosure, tabs, tooltip, and live region.
+
+Primitives must not know about astrology or engine transport.
+
+### Patterns
+
+Reusable interaction compositions:
+
+- form section and error summary;
+- date, time, place, and time-zone entry;
+- step flow and review panel;
+- loading, empty, unavailable, and retry states;
+- summary card, detail panel, filter bar, and data table;
+- consent notice and sensitive-data disclosure.
+
+### Astrology UI
+
+Domain-aware presentation components:
+
+- chart frame and accessible chart summary;
+- planet, sign, house, and aspect labels;
+- placement list and aspect matrix;
+- chart legend and selection details;
+- interpretation section and methodology note.
+
+These components may understand product-facing astrology concepts but must not
+calculate them.
+
+### Features
+
+Journey-specific compositions:
+
+- chart input;
+- chart explorer;
+- interpretation explorer;
+- future comparison or transit experiences;
+- future saved profiles and history.
+
+Features coordinate components, product state, and integration services.
+
+### Channel shells
+
+Deployment-specific composition:
+
+- standalone web shell;
+- WordPress embed, block, or plugin shell;
+- SaaS workspace shell;
+- authentication and entitlement gates.
+
+Channel shells may provide navigation, configuration, and session context, but
+must not fork core feature behavior.
+
+## Contract shape
+
+A component contract should document:
+
+- purpose and non-responsibilities;
+- required and optional inputs;
+- emitted events;
+- controlled or uncontrolled state behavior;
+- loading, empty, error, and disabled behavior;
+- keyboard and focus interaction;
+- accessible name and description requirements;
+- responsive and localization behavior;
+- privacy implications;
+- test scenarios.
+
+## State ownership
+
+| State | Preferred owner |
+| --- | --- |
+| Open/closed, selected tab, local disclosure | Component or pattern |
+| In-progress form values and validation | Feature |
+| Normalized result view model | Feature/product model layer |
+| Engine request, retry, cache, compatibility | Integration layer |
+| Current user and session | Auth/platform boundary |
+| Workspace, tenant, entitlements | SaaS shell/platform boundary |
+| Theme and locale | Application or channel shell |
+
+Do not introduce global state for convenience. Cross-cutting state requires a
+documented owner, lifecycle, persistence policy, and reset behavior.
+
+## Visualization contracts
+
+Visualizations should accept normalized geometry or presentation data, not
+derive astrological results. Their contracts must include:
+
+- stable identifiers for interactive marks;
+- labels and descriptions independent of color;
+- selection and focus state;
+- textual or tabular alternatives;
+- deterministic ordering;
+- handling for dense, missing, or partial data;
+- export behavior if export is a product requirement.
+
+## Component maturity
+
+Proposed maturity levels:
+
+1. **Experimental** — local to a prototype; API may change freely.
+2. **Candidate** — reused in more than one context and accessibility-reviewed.
+3. **Stable** — documented, tested, versioned, and safe for channel reuse.
+4. **Deprecated** — replacement and removal path documented.
+
+Only stable components should be exposed to WordPress or external consumers.
+
+## Documentation and testing expectations
+
+When implementation begins, reusable components should include:
+
+- examples for normal, edge, and failure states;
+- interaction and accessibility notes;
+- automated behavior and accessibility checks;
+- visual regression coverage where appearance communicates meaning;
+- contract tests for integration-facing view models;
+- a changelog entry for breaking changes.

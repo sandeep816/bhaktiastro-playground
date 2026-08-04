@@ -1,0 +1,150 @@
+# Release Roadmap
+
+The roadmap is outcome-based. Dates should be added only when ownership,
+capacity, and external engine availability are known.
+
+## 0.1 — Documentation foundation
+
+**Goal:** establish product scope and architectural boundaries before code.
+
+Deliverables:
+
+- repository purpose, goals, and non-goals;
+- product vision and experience principles;
+- architecture and future folder strategy;
+- technology selection criteria;
+- UI and component guidelines;
+- API, WordPress, SaaS, and authentication integration direction;
+- documentation changelog.
+
+Exit criteria:
+
+- all foundational documents agree that the engine is external;
+- major technology and vendor choices are visibly marked as deferred;
+- future implementation has an explicit boundary and decision process.
+
+## 0.2 — Discovery and contract validation
+
+**Goal:** validate the first user journey and the engine integration contract.
+
+Candidate work:
+
+- select one narrow, representative experience;
+- map its inputs, outputs, error cases, and loading behavior;
+- review engine API capabilities, schema, versioning, and environments;
+- prototype low-fidelity user flows and domain visualizations;
+- conduct privacy, accessibility, and threat-model reviews;
+- define measurable acceptance criteria.
+
+Exit criteria:
+
+- a tested journey and prioritized requirements;
+- a documented engine contract with representative fixtures;
+- recorded decisions for framework, testing approach, and deployment target;
+- no unresolved blocker for a thin implementation slice.
+
+## 0.3 — Visual prototype
+
+**Goal:** prove the interaction and visual language with realistic data.
+
+Candidate work:
+
+- establish initial design tokens and accessible primitives;
+- prototype input, loading, error, summary, and detail states;
+- verify responsive and keyboard behavior;
+- validate chart rendering performance and comprehension;
+- use contract fixtures before depending on a live production engine.
+
+Exit criteria:
+
+- representative journey works across agreed viewports and input methods;
+- usability findings are incorporated;
+- accessibility review has no critical issues;
+- prototype learnings are reflected in architecture and components docs.
+
+## 0.4 — Engine-connected alpha
+
+**Goal:** connect the validated experience to a non-production engine
+environment.
+
+Candidate work:
+
+- implement the versioned integration adapter;
+- normalize validation, timeout, compatibility, and service errors;
+- add privacy-safe observability and correlation;
+- confirm caching and sensitive-data handling;
+- add contract and end-to-end tests.
+
+Exit criteria:
+
+- supported requests render accurate, traceable results;
+- failure states are usable and do not expose internal data;
+- contract compatibility is tested;
+- operational and privacy checks are documented.
+
+## 0.5 — Public playground beta
+
+**Goal:** release a stable anonymous experience to a limited audience.
+
+Candidate work:
+
+- production deployment and monitoring;
+- feedback and analytics with consent-aware data collection;
+- performance and accessibility hardening;
+- content review and support documentation;
+- abuse prevention and rate-limit behavior.
+
+Exit criteria:
+
+- target reliability and performance measures are met;
+- critical accessibility and security findings are resolved;
+- feedback supports either iteration or broader distribution.
+
+## 1.0 — Stable visual product
+
+**Goal:** establish a supported product contract and dependable core experience.
+
+Candidate work:
+
+- stabilize public journeys and component contracts;
+- formalize engine compatibility policy;
+- publish support, privacy, and release practices;
+- define deprecation and rollback procedures.
+
+Exit criteria:
+
+- documented service ownership and operational readiness;
+- versioned release process and rollback path;
+- validated product success measures.
+
+## Post-1.0 tracks
+
+These tracks are independent and should proceed only after validation:
+
+### WordPress distribution
+
+- compare hosted embed, web component, and plugin/block approaches;
+- pilot a focused tool with one publishing environment;
+- document compatibility, updates, configuration, and support.
+
+### SaaS capabilities
+
+- introduce accounts only for clear saved or collaborative value;
+- validate workspace and tenant requirements;
+- add profiles, history, entitlements, or billing incrementally;
+- complete data lifecycle and account deletion flows.
+
+### Expanded experiences
+
+- add chart types, comparisons, timing tools, or editorial experiences based on
+  evidence and engine support;
+- evolve the visualization language without breaking established contracts.
+
+## Release rules
+
+- A phase may change after research; update this document and the changelog.
+- Features do not advance when engine accuracy, privacy, accessibility, or
+  security acceptance criteria are unmet.
+- WordPress and SaaS are product tracks, not prerequisites for the core
+  playground.
+- Semantic versioning will be adopted when distributable software exists.
