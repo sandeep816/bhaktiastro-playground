@@ -170,10 +170,29 @@ response when any selected field is invalid. It does not copy the complete
 Engine schema. No structural fixture was added because no verified,
 non-fabricated value set is available in this repository.
 
-The next approved task is **P1.8 — Panchang visual screen specification**:
-define content hierarchy, interaction behavior, responsive/accessibility
-acceptance criteria, and an authoritative fixture/testing plan before React
-screen implementation.
+The following documentation task, **P1.8 — Panchang screen layout and UX
+specification**, is recorded below.
+
+## P1.8 — Panchang screen layout and UX specification
+
+**Goal:** approve the first Engine-backed screen behavior before React
+implementation.
+
+**Status:** Documentation complete.
+
+Delivered in [Panchang Screen Layout and UX](PANCHANG_SCREEN_UX.md):
+
+- product-facing `/panchang` purpose with no navigation requirement;
+- exact hierarchy and desktop, tablet, and mobile layouts;
+- fields, defaults, interactions, loading, success, and error presentation;
+- accessibility, privacy, language, visual, performance, and test criteria;
+- smallest component inventory, primitive reuse, and client/server boundary;
+- explicit P1.8 Runtime implementation scope.
+
+No route, component, runtime code, dependency, fixture, or mock result was
+created. The next task is **P1.8 Runtime — Panchang Visual Screen**, bounded by
+the specification and prohibited from adding a dashboard or other astrology
+pages.
 
 ## 0.2 — Discovery and contract validation
 

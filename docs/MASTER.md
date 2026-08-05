@@ -85,6 +85,7 @@ It must never copy engine logic into presentation components.
 | UI taxonomy and component responsibilities    | `COMPONENTS.md`                        |
 | Engine, WordPress, SaaS, and auth integration | `API_INTEGRATION.md`                   |
 | Current-state and contract validation         | `DISCOVERY_AND_CONTRACT_VALIDATION.md` |
+| Panchang screen layout and UX                 | `PANCHANG_SCREEN_UX.md`                |
 | Repository history                            | `CHANGELOG.md`                         |
 
 ## Decision status
@@ -98,6 +99,7 @@ It must never copy engine logic into presentation components.
 | UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components   |
 | API transport and schema format | Accepted | Server-only HTTPS JSON proxy to Engine `/api/v1`          |
 | Engine integration readiness    | Partial  | Proxy plus Panchang UI contract/mapping implemented       |
+| Panchang route and screen UX    | Accepted | `/panchang`; bounded by `PANCHANG_SCREEN_UX.md`           |
 | WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
 | SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
 | Authentication provider         | Deferred | Use standards-based auth behind an application session    |
@@ -107,6 +109,10 @@ P1.7 adds the typed form, selected response projection, display model, UI-state,
 and error-mapping boundaries. It does not claim Engine readiness from health or
 authorize a Panchang form/result screen. Visual implementation still requires
 approved content, interaction, fixture, and integration-test work.
+
+P1.8 approves `/panchang` and its bounded hierarchy, responsive layout,
+interaction, accessibility, state presentation, component plan, and privacy
+rules. Runtime implementation remains a separate task.
 
 ## Change discipline
 

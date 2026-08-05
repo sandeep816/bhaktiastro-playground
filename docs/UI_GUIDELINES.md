@@ -123,6 +123,26 @@ It should not decorate every interaction. Avoid flashing, large parallax, and
 motion that competes with reading. Reduced-motion mode should remove
 non-essential animation without hiding state changes.
 
+## Approved Panchang screen behavior
+
+The first Engine-backed screen follows
+[Panchang Screen Layout and UX](PANCHANG_SCREEN_UX.md). Its approved baseline
+is:
+
+- `/panchang` with English UI chrome and separately labelled multilingual
+  Engine names;
+- explicit date/coordinate entry, visible fixed-offset limitations, and no
+  automatic current date;
+- a 22rem form/flexible-result desktop layout collapsing below 1024px;
+- no stale result during validation or submission;
+- field-level plus summary validation, deterministic focus, and distinct
+  Engine/proxy/unavailable states; and
+- no interpretation, judgment colors, fake results, persistence, or direct
+  browser Engine access.
+
+Detailed field, state, responsive, accessibility, and privacy criteria live in
+the owning specification.
+
 ## Review checklist
 
 Before a UI is considered ready:

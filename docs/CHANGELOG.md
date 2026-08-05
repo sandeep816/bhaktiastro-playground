@@ -48,6 +48,9 @@ software exists. Until then, entries use milestone labels and dates.
 - Safe `.env.example` contract for `BHAKTIASTRO_ENGINE_URL`.
 - Strict Panchang form-string conversion, selected response projection,
   display view model, UI-state union, and source-aware error mapping.
+- Panchang screen layout and UX specification covering route, hierarchy,
+  responsive layouts, form behavior, result/error states, accessibility,
+  privacy, component plan, and runtime boundary.
 
 ### Changed
 
@@ -73,6 +76,8 @@ software exists. Until then, entries use milestone labels and dates.
 - Replaced the generic Panchang success boundary with an explicit projection of
   the 11 approved first-screen sections; full Engine payload typing and
   structural fixtures remain deferred.
+- Approved `/panchang` as the first product-facing Engine-backed screen and
+  bounded its future runtime implementation without adding application code.
 
 ### Constraints
 
