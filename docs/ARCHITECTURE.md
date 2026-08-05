@@ -92,9 +92,10 @@ and documentation:
 
 ```text
 /
-├── app/                     # Current root layout and homepage
+├── app/                     # Root UI plus same-origin Engine proxy routes
 ├── components/ui/           # Current public primitive implementation
-├── lib/                     # Private shared implementation helpers
+├── lib/contracts/           # Minimal Engine transport types and pure guards
+├── lib/server/              # Server-only Engine configuration/client logic
 ├── styles/globals.css       # Canonical tokens and Tailwind mappings
 ├── public/                  # Reserved; no product assets yet
 └── docs/                    # Product and architecture documentation
@@ -195,11 +196,25 @@ composed around the core experience instead of forking it.
 
 The repository-local architecture and UI foundation are validated in
 [Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).
-Real-data work remains blocked until engine-owned API, environment, schema,
-error, time-zone, CORS, health, and compatibility contracts are authoritative.
-A server-side integration adapter is preferred when credentials, privacy, or
-normalization require a trusted boundary; direct browser access is not the
-default.
+P1.6 now implements the approved trusted server boundary:
+
+```text
+Browser
+  -> same-origin Next.js /api/engine/*
+  -> server-only native-fetch client
+  -> BhaktiAstro Engine /api/v1/*
+```
+
+The Engine origin is available only through `BHAKTIASTRO_ENGINE_URL` in
+server-only modules. Engine CORS remains disabled and browser code must not call
+the Engine directly. The proxy validates and allow-lists Panchang request
+fields, disables caching, and does not calculate, persist, or log astrology
+data.
+
+Health is liveness only. Successful Panchang responses currently terminate at
+a finite JSON-object boundary; complete transport typing, fixtures, product
+mapping, and UI states remain deferred to the focused Panchang integration
+task.
 
 ## Deferred decisions
 
@@ -207,6 +222,6 @@ default.
 - State management and data-fetching libraries.
 - Application shell, navigation, and route expansion.
 - Hosting and edge/runtime provider.
-- Engine transport details and generated-client tooling.
+- Generated-client tooling and complete Panchang response typing.
 - WordPress distribution model.
 - Identity, database, billing, analytics, and feature-flag vendors.

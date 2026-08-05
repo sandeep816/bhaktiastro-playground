@@ -2,27 +2,21 @@
 
 ## Purpose
 
-BhaktiAstro Playground will consume the existing astrology engine through an
+BhaktiAstro Playground consumes the existing astrology engine through an
 explicit, versioned integration boundary. This document describes the intended
-contract, failure model, security posture, and future WordPress, SaaS, and
-authentication integration. Exact endpoints and vendors are deferred.
+contract, implemented proxy foundation, failure model, security posture, and
+future WordPress, SaaS, and authentication integration.
 
 ## Current readiness
 
-No API integration is implemented. This repository does not define an engine
-base URL, environment variable, endpoint path, authoritative request or
-response schema, error envelope, CORS policy, health endpoint, credential
-model, or supported compatibility window.
+P1.6 implements the trusted transport foundation for Engine health and
+Panchang. Engine CORS is intentionally disabled, so direct browser access is
+unsupported. Browser code calls same-origin Next.js route handlers; only
+server-only modules know the Engine origin.
 
-Real-data integration is therefore blocked pending engine-owned evidence. The
-current readiness and prerequisite classification are recorded in
-[Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).
-HTTPS JSON and explicit versioning remain proposed rather than assumed facts.
-
-For the first integration slice, a trusted server-side adapter is preferred
-when credentials, sensitive inputs, CORS, or normalization require it. Direct
-browser-to-engine requests are rejected by default until a public access
-contract proves them safe.
+The foundation does not provide a Panchang form, result view, full response
+model, product mapping, authentication, persistence, caching, or fake fallback.
+Health is a liveness signal only and is not Engine calculation readiness.
 
 ## Boundary rules
 
@@ -34,19 +28,60 @@ contract proves them safe.
 - No fallback calculation is implemented in the playground.
 - Contract changes require compatibility review and representative fixtures.
 
-## Proposed request lifecycle
+## Implemented proxy contract
+
+| Playground route            | Engine route            | Behavior                      |
+| --------------------------- | ----------------------- | ----------------------------- |
+| `GET /api/engine/health`    | `GET /api/v1/health`    | JSON liveness proxy           |
+| `POST /api/engine/panchang` | `POST /api/v1/panchang` | Strict JSON calculation proxy |
+
+Both routes disable caching. The server client uses native `fetch`, rejects
+redirects and non-JSON responses, applies a deterministic ten-second timeout,
+does not retry, and preserves valid Engine HTTP statuses.
+
+The health success boundary requires `status: "ok"` plus non-empty `app` and
+`version` strings. It makes no readiness or dependency-health claim.
+
+### Panchang request boundary
+
+The proxy accepts only the authoritative Engine fields:
+
+| Field              | Local rule                                         |
+| ------------------ | -------------------------------------------------- |
+| `year`             | required integer, `1900..2100`                     |
+| `month`            | required integer, `1..12`                          |
+| `day`              | required integer, `1..31`                          |
+| `hour`             | optional integer, `0..23`                          |
+| `minute`, `second` | optional integer, `0..59`                          |
+| `timezone_offset`  | optional finite number, `-12..14`; fixed UTC hours |
+| `latitude`         | required finite number, `-90..90`                  |
+| `longitude`        | required finite number, `-180..180`                |
+| `language`         | optional `"hi"` or `"en"` compatibility field      |
+| `ayanamsa`         | optional; only `"lahiri"`                          |
+
+Validation uses exact-key checking, strict JavaScript types, integer/range
+checks, and finite-number checks. It performs no scalar coercion. `date`,
+`time`, IANA time-zone values, time-zone names, unsupported Ayanamsha values,
+booleans as numbers, and arbitrary extra fields are rejected locally and are
+never forwarded.
+
+Successful Panchang data currently uses a finite unknown JSON-object boundary.
+The full Engine response is deliberately not hand-copied here; complete typing
+and product-model mapping are deferred to the Panchang integration task.
+
+## Request lifecycle
 
 1. Collect and explain the minimum required user inputs.
 2. Validate format and completeness in the product.
 3. Normalize locale-sensitive values without silently changing meaning.
-4. Send a request with an API version and correlation identifier.
-5. Apply an explicit timeout and cancellation behavior.
+4. Send the approved request through the same-origin server proxy.
+5. Apply the server client's timeout and cancellation behavior.
 6. Decode the response at runtime.
 7. Map engine data into stable product presentation models.
 8. Render the result or a normalized, user-safe failure state.
 9. Record privacy-safe operational metrics.
 
-## Contract requirements
+## Remaining contract requirements
 
 The future engine contract should define:
 
@@ -63,9 +98,8 @@ The future engine contract should define:
 - correlation and trace propagation;
 - data storage and processing expectations.
 
-HTTPS with structured JSON is the current proposed baseline, not a final
-decision. An API description format and generated client may be adopted after
-the engine contract is reviewed.
+The current Engine slice uses structured JSON under `/api/v1`. A generated
+client may be considered only if later contract breadth justifies it.
 
 ## Product error model
 
@@ -83,7 +117,27 @@ Integration errors should be normalized into categories such as:
 Internal details should be logged only in approved, privacy-safe systems. They
 must not be rendered to the user.
 
+### Implemented transport error distinction
+
+- Local invalid/non-JSON requests return HTTP `400` with Playground proxy
+  schema `1.0`, `source: "playground_proxy"`, a stable error code, safe message,
+  and non-sensitive details.
+- Engine framework validation remains HTTP `422` with its `detail` array. The
+  proxy retains `type`, `loc`, and `msg` while removing Engine `input` and
+  context values that could echo sensitive request data.
+- Engine Panchang technical errors retain their HTTP status and exact
+  `schema_version`, `error`, `message`, and `details` envelope.
+- Missing/malformed server configuration returns a safe local `500`.
+- Network/timeout failures and invalid/non-JSON Engine responses return a safe
+  local `502`.
+
+Local failures never expose the Engine origin, request body, exception text, or
+stack trace. They never become fake successful astrology data.
+
 ## Resilience and caching
+
+The P1.6 foundation explicitly disables fetch and proxy-response caching and
+performs no retry. The following are future policies, not current behavior:
 
 - Retry only transient, safe, and idempotent operations.
 - Use bounded exponential backoff and honor server retry guidance.
@@ -95,18 +149,19 @@ must not be rendered to the user.
 
 ## Environment and development policy
 
-- A server-only engine base URL is preferred; the proposed name is
-  `BHAKTIASTRO_API_URL`.
-- A `NEXT_PUBLIC_` base URL must not be introduced unless direct browser access
-  is explicitly approved and requires no secret.
-- Missing required configuration must fail clearly rather than select an
-  implicit production or mock target.
+- `BHAKTIASTRO_ENGINE_URL` is the required server-only Engine origin.
+- It has no `NEXT_PUBLIC_` equivalent and must never enter browser bundles.
+- The value must be an HTTP(S) origin without credentials, a path, query, or
+  fragment. It is normalized through the platform URL parser.
+- Production requires HTTPS. Development has no implicit localhost fallback;
+  `.env.example` documents an explicit safe local value.
+- Missing, empty, or malformed configuration fails deterministically before
+  an Engine request and returns an environment-safe proxy error.
+- No secret value is committed.
 - Structural placeholders and sanitized, version-labelled engine fixtures may
   support future prototypes.
 - Fabricated astrology values must not be presented as real, and API failure
   must never silently return fake successful data.
-- Environment files and variable names remain deferred until the access model
-  is authoritative.
 
 ## Privacy and security
 
@@ -200,13 +255,17 @@ Future integration verification should include:
 - end-to-end tests against a controlled non-production environment;
 - checks that sensitive data is absent from logs and analytics.
 
+No runtime test framework is installed. P1.6 therefore relies on isolated pure
+guards plus formatting, linting, TypeScript checking, production build, and
+route/build smoke validation. Automated route and live Engine integration tests
+remain required before the Panchang experience can be treated as complete.
+
 ## Open questions
 
-- What engine capabilities and environments are currently available?
-- How are engine contracts described and versioned today?
-- Does the engine require server-held credentials or per-user authorization?
 - What are its latency, quota, idempotency, and retention characteristics?
-- Which calculation inputs require authoritative normalization?
+- Which authoritative Panchang response fixture should drive complete
+  transport typing and product mapping?
+- Does a future credential contract require server-held authentication?
 - Will WordPress consumers use a shared hosted service or customer-managed
   credentials?
 - Which saved-data capability first justifies authentication?

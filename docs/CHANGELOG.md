@@ -39,6 +39,13 @@ software exists. Until then, entries use milestone labels and dates.
 - Discovery and contract validation record covering the current repository,
   public UI exports, tokens, accessibility, future shell/routes, engine/API
   prerequisites, privacy, testing, discrepancies, risks, and decisions.
+- Server-only BhaktiAstro Engine configuration and native-fetch client
+  foundation for health and Panchang.
+- Same-origin `GET /api/engine/health` and `POST /api/engine/panchang` proxy
+  route handlers.
+- Strict dependency-free Panchang request guards and distinct Playground proxy,
+  Engine framework `422`, and Engine technical error transport.
+- Safe `.env.example` contract for `BHAKTIASTRO_ENGINE_URL`.
 
 ### Changed
 
@@ -58,12 +65,16 @@ software exists. Until then, entries use milestone labels and dates.
   and API-readiness statements with the implemented foundation.
 - Completed the repository-local 0.2 validation gate and identified
   BhaktiAstro Engine API Contract Specification as the next prerequisite.
+- Implemented P1.6 using the approved Engine `/api/v1` contract, fixed numeric
+  UTC offsets, Lahiri-only Ayanamsha, server-only access, no retries, and no
+  caching.
 
 ### Constraints
 
 - No astrology calculations, API integration, authentication, domain forms,
-  dashboard shell, navigation, domain components, or business logic have been
-  introduced.
+- No astrology calculations, authentication, domain forms, dashboard shell,
+  navigation, domain components, fake data, persistence, or business logic have
+  been introduced.
 
 ## Changelog practice
 

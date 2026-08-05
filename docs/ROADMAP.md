@@ -119,6 +119,34 @@ checking, production build, and static accessibility review.
 P1.5 does not authorize a dashboard shell, navigation, domain forms, domain
 components, API integration, authentication, or astrology logic.
 
+## P1.6 — BhaktiAstro Engine server proxy foundation
+
+**Goal:** establish the smallest trusted, same-origin transport boundary for
+the approved Engine health and Panchang contracts.
+
+**Status:** Implemented.
+
+Delivered:
+
+- server-only `BHAKTIASTRO_ENGINE_URL` validation with no implicit fallback;
+- native-fetch Engine client with a ten-second timeout, no retries, redirects,
+  or caching;
+- same-origin `GET /api/engine/health` and `POST /api/engine/panchang` route
+  handlers mapped to Engine `/api/v1` routes;
+- strict local Panchang request guards with exact keys, ranges, finite-number
+  checks, and no scalar coercion;
+- distinct forwarding for Engine framework `422`, Engine technical error
+  schema `1.0`, and Playground-owned proxy failures;
+- a strict unknown JSON boundary for successful Panchang responses pending
+  full response typing.
+
+No form, result UI, application shell, navigation, authentication, caching,
+external dependency, or astrology calculation was introduced.
+
+The next task is the focused Panchang integration contract and UI planning
+slice: establish representative Engine fixtures, complete response typing and
+mapping, and define the form/result states before building either screen.
+
 ## 0.2 — Discovery and contract validation
 
 **Goal:** reconcile the implemented repository foundation, identify the

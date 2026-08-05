@@ -41,9 +41,9 @@ Future technology choices should:
 | UI framework      | Component composition, accessibility, rendering flexibility      | Accepted: Next.js and React      |
 | Styling           | Tokens, themes, responsive layout, style isolation for embeds    | Accepted foundation: Tailwind 4  |
 | Visualization     | Accessible SVG/canvas strategy, interaction, performance         | After chart experiments          |
-| Schema validation | Runtime decoding of engine responses and useful errors           | Before live integration          |
+| Schema validation | Runtime decoding of engine responses and useful errors           | Minimal explicit guards accepted |
 | Testing           | Unit, component, accessibility, contract, and browser coverage   | Before first relevant behavior   |
-| API layer         | Server-side credentials, timeouts, retries, observability        | After API contract specification |
+| API layer         | Server-side boundary, timeouts, safe error transport             | P1.6 foundation implemented      |
 | Hosting           | Required runtime, preview environments, rollback, regional needs | Before alpha                     |
 | Auth              | Standards-based flows and secure application sessions            | Before account features          |
 | Data storage      | Tenant isolation, encryption, retention, deletion, auditability  | Before persistence               |
@@ -63,6 +63,23 @@ Regardless of specific tools:
   journeys.
 - Dependency versions and security updates are managed deliberately.
 - Production changes have preview, monitoring, rollback, and incident paths.
+
+## Implemented Engine transport foundation
+
+P1.6 uses platform APIs only:
+
+- Next.js App Router route handlers provide the browser-facing same-origin
+  boundary;
+- native `fetch` performs server-only Engine requests with `cache: "no-store"`,
+  redirect rejection, and a ten-second `AbortSignal` timeout;
+- TypeScript types plus explicit runtime guards validate the narrow transport
+  contract without Zod or another schema dependency;
+- `server-only` import markers prevent Engine origin and client logic from
+  entering Client Component graphs.
+
+There are no retries, cache layer, third-party HTTP client, query library,
+global state, form library, or authentication dependency. Complete Panchang
+response decoding and an automated integration-test framework remain deferred.
 
 ## Visualization considerations
 
@@ -120,7 +137,7 @@ Before selecting a significant technology:
 - Charting and visualization libraries.
 - Hosting, database, identity, analytics, CMS, and billing vendors.
 
-The next technology decision is not a library selection. The engine contract
-must first establish transport, schemas, environments, credentials, and runtime
-validation needs. See
-[Discovery and Contract Validation](DISCOVERY_AND_CONTRACT_VALIDATION.md).
+The next technology task should complete the Panchang response contract and
+representative fixture strategy. It does not require a library selection
+unless the focused integration task demonstrates that explicit guards are no
+longer maintainable.

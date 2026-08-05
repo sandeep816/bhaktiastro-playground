@@ -89,19 +89,23 @@ It must never copy engine logic into presentation components.
 
 ## Decision status
 
-| Decision                        | Status   | Current direction                                           |
-| ------------------------------- | -------- | ----------------------------------------------------------- |
-| Engine separation               | Accepted | Remote, versioned contract; no domain logic duplication     |
-| Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router            |
-| Design system direction         | Accepted | Deep indigo, neutral surfaces, muted gold; WCAG 2.2 AA      |
-| Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes    |
-| UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components     |
-| API transport and schema format | Proposed | HTTPS JSON with explicit contract versioning                |
-| Engine integration readiness    | Blocked  | Needs authoritative API, environment, and fixture contracts |
-| WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell              |
-| SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation   |
-| Authentication provider         | Deferred | Use standards-based auth behind an application session      |
-| Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved    |
+| Decision                        | Status   | Current direction                                         |
+| ------------------------------- | -------- | --------------------------------------------------------- |
+| Engine separation               | Accepted | Remote, versioned contract; no domain logic duplication   |
+| Application framework           | Accepted | Next.js 15, React 19, TypeScript, and App Router          |
+| Design system direction         | Accepted | Deep indigo, neutral surfaces, muted gold; WCAG 2.2 AA    |
+| Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes  |
+| UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components   |
+| API transport and schema format | Accepted | Server-only HTTPS JSON proxy to Engine `/api/v1`          |
+| Engine integration readiness    | Partial  | Health and Panchang proxy foundation implemented          |
+| WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
+| SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
+| Authentication provider         | Deferred | Use standards-based auth behind an application session    |
+| Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved  |
+
+P1.6 implements transport only. It does not claim Engine readiness from the
+health endpoint, fully type Panchang results, or authorize a Panchang form or
+result screen. Those remain part of the next focused integration task.
 
 ## Change discipline
 
