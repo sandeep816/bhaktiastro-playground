@@ -94,10 +94,10 @@ The future feature owns an explicit discriminated state union: `idle`,
 `unavailable`. Only `success` contains a result. Error objects keep source/code
 separate from safe titles and messages.
 
-#### P1.8 approved Panchang composition
+#### P1.8 implemented Panchang composition
 
-[Panchang Screen Layout and UX](PANCHANG_SCREEN_UX.md) approves eight future
-composed components without implementing them:
+[Panchang Screen Layout and UX](PANCHANG_SCREEN_UX.md) owns the contract for
+these eight implemented composed components:
 
 - `PanchangPage`;
 - `PanchangCalculatorForm`;
@@ -112,6 +112,12 @@ Fieldsets remain local to the form until real complexity demonstrates a
 separate boundary. The composition reuses only existing primitives and native
 semantic elements. It authorizes no new primitive, navigation, dashboard, or
 other domain screen.
+
+`PanchangPage` owns component-memory form/result state and the browser
+submission flow. `PanchangCalculatorForm` renders the four ordered fieldsets.
+`PanchangResultPanel` selects exactly one discriminated UI state, while the
+three result compositions receive only mapped view-model data. Empty and error
+components render no raw transport payload or fabricated domain value.
 
 ### Patterns
 

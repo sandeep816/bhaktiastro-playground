@@ -51,6 +51,12 @@ software exists. Until then, entries use milestone labels and dates.
 - Panchang screen layout and UX specification covering route, hierarchy,
   responsive layouts, form behavior, result/error states, accessibility,
   privacy, component plan, and runtime boundary.
+- Product-facing `/panchang` calculator with the four approved input groups,
+  same-origin proxy submission, and exact P1.7 UI-state handling.
+- Eight approved Panchang composed components for form, result selection,
+  timing, elements, celestial summaries, empty state, and safe errors.
+- Responsive mapped-result presentation and accessible field, live-region,
+  error-summary, and result-focus behavior.
 
 ### Changed
 
@@ -78,11 +84,13 @@ software exists. Until then, entries use milestone labels and dates.
   structural fixtures remain deferred.
 - Approved `/panchang` as the first product-facing Engine-backed screen and
   bounded its future runtime implementation without adding application code.
+- Completed the bounded P1.8 runtime without dependencies, a homepage link,
+  navigation, another route, mock astrology data, or fallback calculation.
 
 ### Constraints
 
-- No astrology calculations, authentication, domain forms, dashboard shell,
-  navigation, domain components, fake data, persistence, or business logic have
+- No astrology calculations, authentication, dashboard shell, navigation, fake
+  data, persistence, analytics, cache, retry, or additional product module has
   been introduced.
 
 ## Changelog practice

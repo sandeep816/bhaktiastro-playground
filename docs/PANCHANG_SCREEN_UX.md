@@ -3,9 +3,9 @@
 ## Document status
 
 - **Milestone:** P1.8 — Panchang Screen Layout and UX Specification
-- **Status:** Approved for the bounded runtime task below
+- **Status:** Runtime implemented
 - **Scope:** first Engine-backed Panchang screen only
-- **Runtime changes:** none
+- **Runtime changes:** implemented at `/panchang`
 - **Depends on:** P1.5 primitives, P1.6 proxy, and P1.7 contracts
 
 This document owns the first Panchang screen's hierarchy, responsive layout,
@@ -35,9 +35,9 @@ Engine-owned.
 | Authentication       | None                                                                                     |
 | Navigation           | Not required for the first implementation                                                |
 
-The route is approved but not implemented. The runtime task must not add a
-dashboard, sidebar, top bar, global navigation, or unavailable destinations. A
-homepage link requires separate approval.
+The route is implemented without a dashboard, sidebar, top bar, global
+navigation, or unavailable destinations. A homepage link still requires
+separate approval.
 
 ## 3. Exact hierarchy
 
@@ -389,15 +389,21 @@ No testing tool is installed or selected here.
 - charts, PDF, interpretation, predictions, remedies, or judgments; and
 - fixture, mock astrology values, or fallback success.
 
-## 19. Next runtime boundary
+## 19. Implemented runtime boundary
 
-The next task is **P1.8 Runtime — Panchang Visual Screen**. It may create
-`app/panchang/page.tsx`, the eight composed components, the smallest client
-submission component, all approved state presentations, and synchronized docs.
+P1.8 Runtime creates `app/panchang/page.tsx`, the eight approved composed
+components, a focused client interaction boundary, all specified state
+presentations, and synchronized documentation.
 
-A homepage link requires separate approval. The runtime task must not create a
-dashboard shell, global navigation, another astrology page, new primitive,
-external dependency, mock result, or Engine change.
+The browser submits only to `/api/engine/panchang`; successful data is rendered
+only after the existing guard and view-model mapping. Local and Engine
+validation focus known fields, page-level failures and success focus their
+result heading, and narrow viewports scroll only when that focused heading is
+outside the viewport. Values remain in component memory.
+
+No homepage link, dashboard shell, global navigation, another astrology page,
+new primitive, external dependency, mock result, Engine change, persistence,
+cache, or retry was added.
 
 ## 20. Completion criteria
 
@@ -406,3 +412,15 @@ fields/defaults/actions, success and error states, Framework `422`,
 accessibility, component reuse, client/server flow, privacy, language,
 performance, testing, and bounded runtime task are all explicit and internally
 consistent.
+
+## 21. Verification record
+
+- Formatting, linting, type checking, production build, and local route smoke
+  are runtime acceptance gates.
+- The production route list must include `/panchang` and the existing proxy
+  route.
+- A local Engine health check on 2026-08-05 could not connect, so no live
+  calculation was claimed and no response snapshot was introduced.
+- Automated component, accessibility, and proxy integration tests remain
+  deferred until a test foundation is approved.
+- The next task is **P1.9 — Panchang Verification and Test Foundation**.

@@ -14,10 +14,11 @@ Panchang. Engine CORS is intentionally disabled, so direct browser access is
 unsupported. Browser code calls same-origin Next.js route handlers; only
 server-only modules know the Engine origin.
 
-The foundation does not provide a Panchang form or result view,
-authentication, persistence, caching, or fake fallback. P1.7 adds the selected
-response projection and product mapping only. Health is a liveness signal and
-is not Engine calculation readiness.
+P1.8 provides the first Panchang form and result view. It converts controlled
+form strings through the P1.7 contract, calls only the same-origin Panchang
+proxy, and renders only guarded/mapped output. Authentication, persistence,
+caching, retry, and fake fallback remain absent. Health is a liveness signal
+and is not Engine calculation readiness.
 
 ## Boundary rules
 
@@ -85,6 +86,18 @@ The view-model mapper validates the projection again and produces ordered
 timing, Panchang-element, and Sun/Moon technical items. It retains raw numbers,
 fixed-offset context, multilingual names, and unavailable timing states without
 interpretation or locale/date calculation.
+
+### Implemented browser flow
+
+The `/panchang` client boundary sends `POST /api/engine/panchang` with the
+converted request and `cache: "no-store"`. It never imports the server Engine
+client or reads the Engine origin. Each submission removes the previous result,
+does not retry, and classifies non-success responses through the P1.7 mapper.
+Successful JSON must pass the response projection and view-model mapping before
+the UI receives it; unknown or invalid success data becomes unavailable.
+
+The screen keeps input and result state only in React component memory. It does
+not write URLs, cookies, browser storage, analytics, or logs.
 
 ## Request lifecycle
 
@@ -281,6 +294,11 @@ P1.7 adds no fixture: the authoritative documentation confirms structure but
 does not provide a value set that can be checked in without copying a current
 Engine output or inventing astrology values. Contract fixtures and automated
 guard/mapping tests remain deferred.
+
+P1.8 adds build and route smoke coverage through existing tooling only. A local
+Engine health check on 2026-08-05 could not connect, so a real calculation
+smoke remains pending. Automated component, accessibility, and proxy
+integration coverage is deferred until test tooling is explicitly approved.
 
 ## Open questions
 

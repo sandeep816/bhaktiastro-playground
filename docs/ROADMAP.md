@@ -189,10 +189,38 @@ Delivered in [Panchang Screen Layout and UX](PANCHANG_SCREEN_UX.md):
 - smallest component inventory, primitive reuse, and client/server boundary;
 - explicit P1.8 Runtime implementation scope.
 
-No route, component, runtime code, dependency, fixture, or mock result was
-created. The next task is **P1.8 Runtime — Panchang Visual Screen**, bounded by
-the specification and prohibited from adding a dashboard or other astrology
-pages.
+This documentation milestone created no route, dependency, fixture, or mock
+result. Its bounded runtime task is recorded below.
+
+## P1.8 Runtime — Panchang visual screen
+
+**Goal:** implement the approved first Engine-backed visual workflow without
+adding another product module.
+
+**Status:** Implemented.
+
+Delivered:
+
+- server-rendered `/panchang` route metadata with a focused client interaction
+  boundary;
+- the eight approved composed components and explicit feature barrel;
+- four ordered input groups using the P1.7 string conversion contract;
+- same-origin submission through `POST /api/engine/panchang`;
+- exact idle, validating, submitting, success, local validation, Engine
+  validation, Engine technical, proxy, and unavailable state handling;
+- mapped Timing, Panchang Elements, and Sun/Moon technical output only;
+- approved responsive layout, wrapping, live feedback, and focus behavior.
+
+No dependency, homepage link, navigation, dashboard, mock result, fallback
+calculation, persistence, or additional route was added. Automated
+component/integration tests remain deferred because no test runner is approved,
+and live Engine calculation verification was unavailable because no Engine was
+running locally.
+
+The next incomplete task is **P1.9 — Panchang Verification and Test
+Foundation**: approve the smallest test tooling, cover contracts and screen
+state behavior, and verify the real proxy flow against a controlled running
+Engine without expanding product scope.
 
 ## 0.2 — Discovery and contract validation
 

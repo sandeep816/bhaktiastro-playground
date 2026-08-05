@@ -98,21 +98,19 @@ It must never copy engine logic into presentation components.
 | Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes  |
 | UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components   |
 | API transport and schema format | Accepted | Server-only HTTPS JSON proxy to Engine `/api/v1`          |
-| Engine integration readiness    | Partial  | Proxy plus Panchang UI contract/mapping implemented       |
-| Panchang route and screen UX    | Accepted | `/panchang`; bounded by `PANCHANG_SCREEN_UX.md`           |
+| Engine integration readiness    | Partial  | Proxy, contracts, mapping, and visual flow implemented    |
+| Panchang route and screen UX    | Accepted | `/panchang` implemented per `PANCHANG_SCREEN_UX.md`       |
 | WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
 | SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
 | Authentication provider         | Deferred | Use standards-based auth behind an application session    |
 | Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved  |
 
 P1.7 adds the typed form, selected response projection, display model, UI-state,
-and error-mapping boundaries. It does not claim Engine readiness from health or
-authorize a Panchang form/result screen. Visual implementation still requires
-approved content, interaction, fixture, and integration-test work.
-
-P1.8 approves `/panchang` and its bounded hierarchy, responsive layout,
-interaction, accessibility, state presentation, component plan, and privacy
-rules. Runtime implementation remains a separate task.
+and error-mapping boundaries. P1.8 now implements `/panchang` with the approved
+form, same-origin submission, state/error presentation, responsive result
+hierarchy, focus management, and privacy boundary. This does not establish
+Engine readiness: live Engine verification and automated component/integration
+coverage remain incomplete.
 
 ## Change discipline
 
