@@ -1,10 +1,10 @@
 import {
   isEngineFrameworkValidationResponse,
   isEngineTechnicalError,
-  isJsonObject,
   parsePanchangRequest,
   sanitizeFrameworkValidationResponse,
 } from "@/lib/contracts/bhaktiastro-engine-guards";
+import { projectPanchangResponse } from "@/lib/contracts/panchang-response-guards";
 import { postEnginePanchang } from "@/lib/server/bhaktiastro-engine-client";
 import {
   engineProxyFailure,
@@ -58,8 +58,19 @@ export async function POST(request: Request) {
   try {
     const response = await postEnginePanchang(parsedRequest.value);
 
-    if (response.status === 200 && isJsonObject(response.body)) {
-      return jsonProxyResponse(response.body, response.status);
+    if (response.status === 200) {
+      const projected = projectPanchangResponse(response.body);
+
+      if (projected.ok) {
+        return jsonProxyResponse(projected.value, response.status);
+      }
+
+      return playgroundProxyError(
+        502,
+        "engine_response_invalid",
+        "The Engine returned an invalid Panchang response.",
+        projected.errors,
+      );
     }
 
     if (

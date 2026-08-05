@@ -46,6 +46,8 @@ software exists. Until then, entries use milestone labels and dates.
 - Strict dependency-free Panchang request guards and distinct Playground proxy,
   Engine framework `422`, and Engine technical error transport.
 - Safe `.env.example` contract for `BHAKTIASTRO_ENGINE_URL`.
+- Strict Panchang form-string conversion, selected response projection,
+  display view model, UI-state union, and source-aware error mapping.
 
 ### Changed
 
@@ -68,10 +70,12 @@ software exists. Until then, entries use milestone labels and dates.
 - Implemented P1.6 using the approved Engine `/api/v1` contract, fixed numeric
   UTC offsets, Lahiri-only Ayanamsha, server-only access, no retries, and no
   caching.
+- Replaced the generic Panchang success boundary with an explicit projection of
+  the 11 approved first-screen sections; full Engine payload typing and
+  structural fixtures remain deferred.
 
 ### Constraints
 
-- No astrology calculations, API integration, authentication, domain forms,
 - No astrology calculations, authentication, domain forms, dashboard shell,
   navigation, domain components, fake data, persistence, or business logic have
   been introduced.

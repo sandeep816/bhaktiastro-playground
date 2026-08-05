@@ -78,6 +78,22 @@ Vertical separators, custom selects, icon-only buttons, dismissible alerts,
 domain form composition, navigation, overlays, and the remaining proposed
 taxonomy are deferred.
 
+#### P1.7 Panchang product boundary
+
+No component is added by P1.7. Future Panchang components will receive only the
+validated `PanchangViewModel`, which contains:
+
+- four ordered timing items with explicit available/unavailable state;
+- five ordered element items with multilingual names, technical details, and
+  nullable end times;
+- Sun and Moon technical position items with raw finite numbers.
+
+The future feature owns an explicit discriminated state union: `idle`,
+`validating`, `submitting`, `success`, `validation_error`,
+`engine_validation_error`, `engine_technical_error`, `proxy_error`, and
+`unavailable`. Only `success` contains a result. Error objects keep source/code
+separate from safe titles and messages.
+
 ### Patterns
 
 Reusable interaction compositions:

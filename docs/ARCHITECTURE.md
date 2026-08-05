@@ -203,6 +203,9 @@ Browser
   -> same-origin Next.js /api/engine/*
   -> server-only native-fetch client
   -> BhaktiAstro Engine /api/v1/*
+  -> strict selected Panchang projection
+  -> product view model
+  -> future visual screen
 ```
 
 The Engine origin is available only through `BHAKTIASTRO_ENGINE_URL` in
@@ -211,10 +214,15 @@ the Engine directly. The proxy validates and allow-lists Panchang request
 fields, disables caching, and does not calculate, persist, or log astrology
 data.
 
-Health is liveness only. Successful Panchang responses currently terminate at
-a finite JSON-object boundary; complete transport typing, fixtures, product
-mapping, and UI states remain deferred to the focused Panchang integration
-task.
+Health is liveness only. Successful Panchang responses now terminate at an
+explicit 11-section projection and then map into presentation-ready timing,
+element, and planet items. Transport fields do not cross into future visual
+components. Form conversion, mapping, and error normalization are pure and
+contain no network, date/time, or astrology calculation.
+
+The UI-state union keeps success data exclusive to `success`; failed states do
+not retain stale results. Caching, persistence, fixtures, a form, and the visual
+screen remain absent.
 
 ## Deferred decisions
 
@@ -222,6 +230,6 @@ task.
 - State management and data-fetching libraries.
 - Application shell, navigation, and route expansion.
 - Hosting and edge/runtime provider.
-- Generated-client tooling and complete Panchang response typing.
+- Generated-client tooling and complete non-visual Engine response typing.
 - WordPress distribution model.
 - Identity, database, billing, analytics, and feature-flag vendors.

@@ -147,6 +147,34 @@ The next task is the focused Panchang integration contract and UI planning
 slice: establish representative Engine fixtures, complete response typing and
 mapping, and define the form/result states before building either screen.
 
+## P1.7 — Panchang UI contract and response mapping
+
+**Goal:** create a safe typed product boundary between the Panchang proxy and a
+future visual screen without building that screen.
+
+**Status:** Implemented.
+
+Delivered:
+
+- ordered form-string contract for the exact current request fields, with
+  visible documented defaults and strict conversion to transport numbers;
+- strict runtime projection of the 11 approved first-screen response sections;
+- deterministic, interpretation-free timing, element, and planet view model;
+- explicit idle, validating, submitting, success, validation, Engine, proxy,
+  and unavailable states;
+- pure mapping for local, framework `422`, Engine technical, proxy, and invalid
+  response failures.
+
+The projection intentionally selects approved display fields and rejects a
+response when any selected field is invalid. It does not copy the complete
+Engine schema. No structural fixture was added because no verified,
+non-fabricated value set is available in this repository.
+
+The next approved task is **P1.8 — Panchang visual screen specification**:
+define content hierarchy, interaction behavior, responsive/accessibility
+acceptance criteria, and an authoritative fixture/testing plan before React
+screen implementation.
+
 ## 0.2 — Discovery and contract validation
 
 **Goal:** reconcile the implemented repository foundation, identify the

@@ -14,9 +14,10 @@ Panchang. Engine CORS is intentionally disabled, so direct browser access is
 unsupported. Browser code calls same-origin Next.js route handlers; only
 server-only modules know the Engine origin.
 
-The foundation does not provide a Panchang form, result view, full response
-model, product mapping, authentication, persistence, caching, or fake fallback.
-Health is a liveness signal only and is not Engine calculation readiness.
+The foundation does not provide a Panchang form or result view,
+authentication, persistence, caching, or fake fallback. P1.7 adds the selected
+response projection and product mapping only. Health is a liveness signal and
+is not Engine calculation readiness.
 
 ## Boundary rules
 
@@ -65,9 +66,25 @@ checks, and finite-number checks. It performs no scalar coercion. `date`,
 booleans as numbers, and arbitrary extra fields are rejected locally and are
 never forwarded.
 
-Successful Panchang data currently uses a finite unknown JSON-object boundary.
-The full Engine response is deliberately not hand-copied here; complete typing
-and product-model mapping are deferred to the Panchang integration task.
+### P1.7 response projection
+
+Successful Panchang data now passes a strict projection before leaving the
+proxy. The selected top-level sections are `sunrise`, `sunset`, `moonrise`,
+`moonset`, `tithi`, `nakshatra`, `yoga`, `karana`, `vara`, `sun`, and `moon`.
+Each selected field is type-checked; numeric values must be finite, integer
+indexes must be integers, booleans cannot stand in for numbers, and rise/set
+times retain documented nulls.
+
+This is option B, a deliberate projection rather than complete Engine response
+validation. Extra Engine top-level and nested fields are not forwarded.
+Missing or invalid selected fields produce the safe proxy
+`engine_response_invalid` error; values are never repaired, stringified, or
+fabricated.
+
+The view-model mapper validates the projection again and produces ordered
+timing, Panchang-element, and Sun/Moon technical items. It retains raw numbers,
+fixed-offset context, multilingual names, and unavailable timing states without
+interpretation or locale/date calculation.
 
 ## Request lifecycle
 
@@ -259,6 +276,11 @@ No runtime test framework is installed. P1.6 therefore relies on isolated pure
 guards plus formatting, linting, TypeScript checking, production build, and
 route/build smoke validation. Automated route and live Engine integration tests
 remain required before the Panchang experience can be treated as complete.
+
+P1.7 adds no fixture: the authoritative documentation confirms structure but
+does not provide a value set that can be checked in without copying a current
+Engine output or inventing astrology values. Contract fixtures and automated
+guard/mapping tests remain deferred.
 
 ## Open questions
 

@@ -26,10 +26,6 @@ export interface PanchangRequest {
   year: number;
 }
 
-// Full Panchang response typing is deferred to the Panchang integration task.
-// The proxy currently enforces a finite JSON object transport boundary.
-export type PanchangResponse = JsonObject;
-
 export interface EngineFrameworkValidationIssue extends JsonObject {
   loc: (number | string)[];
   msg: string;

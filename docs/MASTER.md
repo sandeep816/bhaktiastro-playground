@@ -97,15 +97,16 @@ It must never copy engine logic into presentation components.
 | Theme token implementation      | Accepted | CSS variables, Tailwind mapping, system light/dark modes  |
 | UI primitive strategy           | Accepted | Project-owned, native-first, dependency-free components   |
 | API transport and schema format | Accepted | Server-only HTTPS JSON proxy to Engine `/api/v1`          |
-| Engine integration readiness    | Partial  | Health and Panchang proxy foundation implemented          |
+| Engine integration readiness    | Partial  | Proxy plus Panchang UI contract/mapping implemented       |
 | WordPress delivery model        | Deferred | Compare embed, web component, and plugin shell            |
 | SaaS tenancy model              | Deferred | Design tenant context at boundaries before implementation |
 | Authentication provider         | Deferred | Use standards-based auth behind an application session    |
 | Persistence and retention       | Deferred | Minimize storage until privacy requirements are approved  |
 
-P1.6 implements transport only. It does not claim Engine readiness from the
-health endpoint, fully type Panchang results, or authorize a Panchang form or
-result screen. Those remain part of the next focused integration task.
+P1.7 adds the typed form, selected response projection, display model, UI-state,
+and error-mapping boundaries. It does not claim Engine readiness from health or
+authorize a Panchang form/result screen. Visual implementation still requires
+approved content, interaction, fixture, and integration-test work.
 
 ## Change discipline
 
